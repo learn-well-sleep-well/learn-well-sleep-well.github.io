@@ -39,7 +39,29 @@ export const DEFAULT_EXAMS = [
     end: '2027-02-26',
     show: true,
   },
+  // Plans the family already has (added 2026-12-23).
+  {
+    id: 'kinosaki',
+    type: 'day',
+    en: 'Family trip to Kinosaki Onsen (Nishimuraya Hotel Shogetsutei)',
+    ja: '城崎温泉 家族旅行（西村屋ホテル招月庭）',
+    start: '2027-04-03',
+    end: '2027-04-04',
+    show: true,
+  },
+  {
+    id: 'birthday',
+    type: 'day',
+    en: 'Your birthday',
+    ja: '誕生日',
+    start: '2027-06-11',
+    end: '2027-06-11',
+    show: true,
+  },
 ];
+
+/* Which set of default countdowns a saved setting has seen: 2 = the family trip and the birthday were added. */
+export const COUNTDOWN_SET = 2;
 
 /* Results announcement. Off unless turned on in Settings: the app never asks for the result. */
 export const DEFAULT_RESULTS = {
@@ -58,6 +80,7 @@ export const DEFAULT_SETTINGS = {
   countdownVisible: true,
   exams: DEFAULT_EXAMS,
   results: DEFAULT_RESULTS,
+  countdownSet: COUNTDOWN_SET,
 };
 
 /*
@@ -115,7 +138,14 @@ export function cleanSettings(s) {
         show: e.show !== false,
       }))
       .slice(0, MAX_COUNTDOWNS);
+    // Settings saved before the trip and the birthday were added get them once (never again after deleting).
+    if (!(s.countdownSet >= COUNTDOWN_SET)) {
+      for (const e of d.exams) {
+        if (!out.exams.some((x) => x.id === e.id) && out.exams.length < MAX_COUNTDOWNS) out.exams.push(clone(e));
+      }
+    }
   } else out.exams = clone(d.exams);
+  out.countdownSet = COUNTDOWN_SET;
   const r = s.results && typeof s.results === 'object' ? s.results : {};
   out.results = {
     ...clone(d.results),

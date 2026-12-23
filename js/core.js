@@ -96,7 +96,8 @@ export function examStatus(exam, todayJst) {
  */
 export function countdownItems(settings, todayJst) {
   const out = [];
-  const items = (settings.exams || []).filter((e) => e.show);
+  // In date order, whatever the order in Settings.
+  const items = (settings.exams || []).filter((e) => e.show).sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0));
   const st = items.map((e) => examStatus(e, todayJst));
   const live = (x) => x.state === 'upcoming' || x.state === 'today';
   const isExam = (e) => e.type !== 'day';
