@@ -94,6 +94,34 @@ export function examStatus(exam, todayJst) {
  *   the day itself. Nothing afterwards: the app never asks for, or refers to, the result.
  * Returns [{ kind: 'exam' | 'results', item, status }].
  */
+/**
+ * While an exam is coming, plans dated after it (results, trips, birthdays) wait until it is over.
+ * Returns the last day of that exam ('YYYY-MM-DD'), or null when nothing is waiting.
+ */
+export function countdownWaitEnd(settings, todayJst) {
+  const coming = (settings.exams || [])
+    .filter((e) => e.show && e.type !== 'day')
+    .map((e) => ({ e, s: examStatus(e, todayJst) }))
+    .filter(({ s }) => s.state === 'upcoming' || s.state === 'today')
+    .sort((a, b) => (a.e.start < b.e.start ? -1 : a.e.start > b.e.start ? 1 : 0));
+  if (!coming.length) return null;
+  const e = coming[0].e;
+  return isYmd(e.end) && e.end >= e.start ? e.end : e.start;
+}
+
+/** The day a waiting plan (dated `date`) starts to show, or null if it is not waiting. */
+export function countdownShowsFrom(settings, todayJst, date) {
+  if (!isYmd(date) || date < todayJst) return null;
+  let day = todayJst;
+  // Exam after exam (the common test, then Kyoto): wait for each one in turn.
+  for (let i = 0; i < 20; i++) {
+    const end = countdownWaitEnd(settings, day);
+    if (end === null || date <= end) break;
+    day = addDays(end, 1);
+  }
+  return day === todayJst || day > date ? null : day;
+}
+
 export function countdownItems(settings, todayJst) {
   const out = [];
   // In date order, whatever the order in Settings.
@@ -104,7 +132,7 @@ export function countdownItems(settings, todayJst) {
   const endOf = (e) => (isYmd(e.end) && e.end >= e.start ? e.end : e.start);
   const comingExams = items.filter((e, i) => isExam(e) && live(st[i]));
   // While an exam is coming, plans dated after it (results, trips, birthdays) wait until it is over (2026-12-23).
-  const nextExamEnd = comingExams.length ? endOf(comingExams[0]) : null;
+  const nextExamEnd = countdownWaitEnd(settings, todayJst);
   const waits = (date) => nextExamEnd !== null && date > nextExamEnd;
   items.forEach((e, i) => {
     const s = st[i];

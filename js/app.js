@@ -998,6 +998,14 @@ function saveMineForm(form) {
 }
 
 /* --------------------------------------------------------------- settings */
+/** Under a plan that is switched on but waiting for the exam to be over: when it will appear. */
+function waitNote(date) {
+  const from = C.countdownShowsFrom(state.settings, C.ymdJST(now()), date);
+  if (!from) return '';
+  const [, m, d] = from.split('-').map(Number);
+  return `<p class="quiet wait-note">${L(`Shown after the exam is over (from ${d} ${MONTHS[m - 1]}).`, `試験が終わってから表示されます（${m}月${d}日から）。`)}</p>`;
+}
+
 function viewSettings() {
   const s = state.settings;
   const exams = s.exams.map((e, i) => {
@@ -1012,6 +1020,7 @@ function viewSettings() {
       <label class="row">${day ? L('Date', '日付') : L('First day', '初日')} <input type="date" name="exam-start-${i}" value="${e.start}"></label>
       <label class="row">${day ? L('Last day (if several days)', '最終日（数日続くとき）') : L('Last day', '最終日')} <input type="date" name="exam-end-${i}" value="${e.end === e.start && day ? '' : e.end}"></label>
       <label class="row switch">${L('Show', '表示する')} <input type="checkbox" name="exam-show-${i}" ${e.show ? 'checked' : ''}></label>
+      ${e.show && day ? waitNote(e.start) : ''}
       <button class="link small danger" type="button" data-action="delete-countdown" data-i="${i}">${L('Remove this countdown', 'このカウントダウンを削除')}</button>
     </fieldset>`;
   }).join('');
@@ -1042,6 +1051,7 @@ function viewSettings() {
       <label class="row">${L('Name', '名前')} <input type="text" name="results-name" value="${esc(isJa() ? s.results.ja || s.results.en : s.results.en)}" maxlength="80" autocomplete="off"></label>
       <label class="row">${L('Date', '発表日')} <input type="date" name="results-date" value="${s.results.date}"></label>
       <label class="row switch">${L('Show', '表示する')} <input type="checkbox" name="results-show" ${s.results.show ? 'checked' : ''}></label>
+      ${s.results.show ? waitNote(s.results.date) : ''}
       <p class="quiet">${L('Off unless you turn it on. It counts down to the day and disappears afterwards; the app never asks about the result.', '表示したいときだけオンにしてください（初期状態はオフ）。発表日まで数え、その翌日からは表示しません。結果を入力する欄はありません。')}</p>
     </fieldset>
     ${s.exams.length < S.MAX_COUNTDOWNS ? `<button class="btn-quiet" type="button" data-action="add-countdown">${L('Add a countdown', 'カウントダウンを追加')}</button>` : ''}
