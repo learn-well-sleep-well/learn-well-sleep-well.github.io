@@ -1,7 +1,7 @@
 {
   "version": 4,
   "startDate": "2026-12-25",
-  "notes": "entries[] is the daily order: entries[0] is shown on startDate, entries[1] on the next day, and so on (83 days, 25 Dec 2026 – 17 Mar 2027; edition 4, approved 23 Dec 2026). To add more days later, append entries: they continue the calendar. After the last entry, Today shows the entries again in turn. type 'quote' = words of a real person, with the source at sourceUrl; verification says what the words were checked against: 'primary' = the original text, 'translation' = a published translation (the original not checked), 'quoted' = a book that quotes the words, 'commentary' = an authoritative commentary or collection, 'summary' = not a quotation but a summary written for this app (summary: true). type 'original' = a message written for this app, never attributed to anyone. Optional: headline / headlineJa (a short heading above the words), gloss / glossJa (a short explanation under the byline). Omissions inside a quotation are marked with an ellipsis (…) and explained in the note. Quotes taken off the calendar are kept out of the app, in review/外した名言.json and review/quotes-unverified.json.",
+  "notes": "entries[] is the daily order: entries[0] is shown on startDate, entries[1] on the next day, and so on (83 days, 25 Dec 2026 – 17 Mar 2027; edition 4, approved 23 Dec 2026). To add more days later, append entries: they continue the calendar. After the last entry, Today shows the entries again in turn. type 'quote' = words of a real person, with the source at sourceUrl; verification says what the words were checked against: 'primary' = the original text, 'translation' = a published translation (the original not checked), 'quoted' = a book that quotes the words, 'commentary' = an authoritative commentary or collection, 'summary' = not a quotation but a summary written for this app (summary: true). type 'original' = a message written for this app, never attributed to anyone. nameJa: the person's name in Japanese, shown at the top of “About & source”. Optional: headline / headlineJa (a short heading above the words), gloss / glossJa (a short explanation under the byline). Omissions inside a quotation are marked with an ellipsis (…) and explained in the note. Quotes taken off the calendar are kept out of the app, in review/外した名言.json and review/quotes-unverified.json.",
   "entries": [
     {
       "id": "whitehead-civilization",
@@ -20,7 +20,8 @@
       "verification": "primary",
       "plate": "buddhabrot",
       "rights": "Public domain in Japan: the author died in 1947. Life + 50 years ended at the end of 1997; adding the wartime extension for British works (3,794 days) it ended in 2008, before the 2018 change to 70 years, which applies only to works still protected then. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者は1947年没。死後50年で1997年末に満了し、英国の著作物としての戦時加算（3,794日）を加えても2008年に満了。2018年の70年への延長（その時点で保護中の著作物のみが対象）より前に満了している。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者は1947年没。死後50年で1997年末に満了し、英国の著作物としての戦時加算（3,794日）を加えても2008年に満了。2018年の70年への延長（その時点で保護中の著作物のみが対象）より前に満了している。英文：原文の英語。",
+      "nameJa": "アルフレッド・ノース・ホワイトヘッド"
     },
     {
       "id": "poincare-beauty",
@@ -39,7 +40,8 @@
       "verification": "primary",
       "plate": "mandelbrot",
       "rights": "Public domain in Japan: the author (France) died in 1912; the life + 50-year term ended on 31 Dec 1962, and the wartime extension for works from France (3,794 days) ran until 1973-05-21. This was before 30 Dec 2018, so the extension to 70 years does not apply. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者（フランス）は1912年没。死後50年の保護期間は1962年12月31日まで、フランスの著作物への戦時加算（3,794日）を加えても1973-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。"
+      "rightsJa": "日本で保護期間満了：著者（フランス）は1912年没。死後50年の保護期間は1962年12月31日まで、フランスの著作物への戦時加算（3,794日）を加えても1973-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。",
+      "nameJa": "アンリ・ポアンカレ"
     },
     {
       "id": "whitehead-by-heart",
@@ -58,7 +60,8 @@
       "verification": "primary",
       "plate": "lorenz",
       "rights": "Public domain in Japan: the author (UK) died in 1947; the life + 50-year term ended on 31 Dec 1997, and the wartime extension for works from the UK (3,794 days) ran until 2008-05-21. This was before 30 Dec 2018, so the extension to 70 years does not apply. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者（イギリス）は1947年没。死後50年の保護期間は1997年12月31日まで、イギリスの著作物への戦時加算（3,794日）を加えても2008-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者（イギリス）は1947年没。死後50年の保護期間は1997年12月31日まで、イギリスの著作物への戦時加算（3,794日）を加えても2008-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。",
+      "nameJa": "アルフレッド・ノース・ホワイトヘッド"
     },
     {
       "type": "quote",
@@ -82,7 +85,8 @@
       "note": "The verse goes on: “trust is the best of kin; nibbāna, the highest happiness.”",
       "noteJa": "偈の後半は「信頼は最高の親族であり、涅槃は最高の安楽である」と続く。",
       "plate": "sunrise",
-      "yearsJa": "紀元前5世紀ごろ"
+      "yearsJa": "紀元前5世紀ごろ",
+      "nameJa": "ブッダ（ゴータマ・シッダッタ）"
     },
     {
       "id": "goethe-erwirb",
@@ -106,7 +110,8 @@
       "verification": "primary",
       "plate": "benzene",
       "rights": "Public domain in Japan: the author died in 1832; even counting life + 50 years, protection ended in 1882, long before the wartime extensions. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者は1832年没。死後50年で数えても1882年に満了しており、戦時加算の対象外。英文：原文からこのアプリで翻訳。"
+      "rightsJa": "日本で保護期間満了：著者は1832年没。死後50年で数えても1882年に満了しており、戦時加算の対象外。英文：原文からこのアプリで翻訳。",
+      "nameJa": "ヨハン・ヴォルフガング・フォン・ゲーテ"
     },
     {
       "id": "xunzi-steps",
@@ -130,7 +135,8 @@
       "verification": "primary",
       "plate": "pillars",
       "rights": "Public domain: an ancient text. English: translated for this app from the original.",
-      "rightsJa": "パブリックドメイン：古典の本文。英文：原文からこのアプリで翻訳。"
+      "rightsJa": "パブリックドメイン：古典の本文。英文：原文からこのアプリで翻訳。",
+      "nameJa": "荀子"
     },
     {
       "id": "vangogh-small-things",
@@ -152,7 +158,8 @@
       "verification": "translation",
       "plate": "cosmic-cliffs",
       "rights": "Public domain in Japan: the author died in 1890 and the translator in 1925; both terms have long expired, wartime extensions included.",
-      "rightsJa": "日本で保護期間満了：著者は1890年没、訳者は1925年没。戦時加算を含めても、どちらも満了している。"
+      "rightsJa": "日本で保護期間満了：著者は1890年没、訳者は1925年没。戦時加算を含めても、どちらも満了している。",
+      "nameJa": "フィンセント・ファン・ゴッホ"
     },
     {
       "id": "newton-pebble",
@@ -170,7 +177,8 @@
       "verification": "primary",
       "plate": "hudf",
       "rights": "Public domain in Japan: the author died in 1727; even counting life + 50 years, protection would have ended in 1777, long before the wartime extensions. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者は1727年没。死後50年で数えても1777年に満了しており、戦時加算の対象外。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者は1727年没。死後50年で数えても1777年に満了しており、戦時加算の対象外。英文：原文の英語。",
+      "nameJa": "アイザック・ニュートン"
     },
     {
       "id": "locke-reading",
@@ -189,7 +197,8 @@
       "verification": "primary",
       "plate": "zeta",
       "rights": "Public domain in Japan: the author died in 1704; even counting life + 50 years, protection ended in 1754, long before the wartime extensions. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者は1704年没。死後50年で数えても1754年に満了しており、戦時加算の対象外。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者は1704年没。死後50年で数えても1754年に満了しており、戦時加算の対象外。英文：原文の英語。",
+      "nameJa": "ジョン・ロック"
     },
     {
       "id": "bacon-reading",
@@ -210,7 +219,8 @@
       "verification": "primary",
       "plate": "andromeda",
       "rights": "Public domain in Japan: the author died in 1626; even counting life + 50 years, protection ended in 1676, long before the wartime extensions. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者は1626年没。死後50年で数えても1676年に満了しており、戦時加算の対象外。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者は1626年没。死後50年で数えても1676年に満了しており、戦時加算の対象外。英文：原文の英語。",
+      "nameJa": "フランシス・ベーコン"
     },
     {
       "type": "quote",
@@ -229,7 +239,8 @@
       "sourceUrl": "https://www.gutenberg.org/files/74654/74654-h/74654-h.htm",
       "note": "The passage before it says that physical science draws on “our powers of observation, memory, imagination, and inference”. After it: “The theoretic principle flashes, or slowly dawns upon the mind,” and then the deductive faculty carries it to its consequences.",
       "noteJa": "直前では、自然科学は「観察・記憶・想像・推論の力」のすべてを使うと述べている。直後は「理論の原理は、ひらめくように、あるいは少しずつ心に浮かび」、それを演繹の力が論理的な帰結まで推し進める、と続く。",
-      "plate": "m87"
+      "plate": "m87",
+      "nameJa": "ジョン・ティンダル"
     },
     {
       "id": "mitchell-hunger",
@@ -248,7 +259,8 @@
       "verification": "primary",
       "plate": "saturn",
       "rights": "Public domain in Japan: the author died in 1889; even counting life + 50 years, protection would have ended in 1939, long before the wartime extensions. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者は1889年没。死後50年で数えても1939年に満了しており、戦時加算の対象外。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者は1889年没。死後50年で数えても1939年に満了しており、戦時加算の対象外。英文：原文の英語。",
+      "nameJa": "マリア・ミッチェル"
     },
     {
       "id": "confucius-practise",
@@ -272,7 +284,8 @@
       "verification": "primary",
       "plate": "mandelbrot",
       "rights": "Public domain: an ancient text. English: translated for this app from the original.",
-      "rightsJa": "パブリックドメイン：古典の本文。英文：原文からこのアプリで翻訳。"
+      "rightsJa": "パブリックドメイン：古典の本文。英文：原文からこのアプリで翻訳。",
+      "nameJa": "孔子"
     },
     {
       "type": "quote",
@@ -298,7 +311,8 @@
       "glossJa": "本来は善い行いについての教え。小さな積み重ねがやがて満ちる、というたとえとして紹介する。",
       "gloss": "Originally about doing good; shared here for its picture of small things adding up.",
       "plate": "earthrise",
-      "yearsJa": "紀元前5世紀ごろ"
+      "yearsJa": "紀元前5世紀ごろ",
+      "nameJa": "ブッダ（ゴータマ・シッダッタ）"
     },
     {
       "id": "schumann-easy",
@@ -318,7 +332,8 @@
       "verification": "primary",
       "plate": "lorenz",
       "rights": "Public domain in Japan: the author died in 1856; even counting life + 50 years, protection ended in 1906, long before the wartime extensions. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者は1856年没。死後50年で数えても1906年に満了しており、戦時加算の対象外。英文：原文からこのアプリで翻訳。"
+      "rightsJa": "日本で保護期間満了：著者は1856年没。死後50年で数えても1906年に満了しており、戦時加算の対象外。英文：原文からこのアプリで翻訳。",
+      "nameJa": "ロベルト・シューマン"
     },
     {
       "id": "franklin-one",
@@ -339,7 +354,8 @@
       "verification": "primary",
       "plate": "aurora",
       "rights": "Public domain in Japan: the author died in 1790; even counting life + 50 years, protection ended in 1840, long before the wartime extensions. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者は1790年没。死後50年で数えても1840年に満了しており、戦時加算の対象外。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者は1790年没。死後50年で数えても1840年に満了しており、戦時加算の対象外。英文：原文の英語。",
+      "nameJa": "ベンジャミン・フランクリン"
     },
     {
       "id": "zeami-shoshin",
@@ -362,7 +378,8 @@
       "verification": "commentary",
       "plate": "buddhabrot",
       "rights": "Public domain: a classical text from the 15th century. English: translated for this app.",
-      "rightsJa": "パブリックドメイン：15世紀の古典。英文：このアプリで翻訳。"
+      "rightsJa": "パブリックドメイン：15世紀の古典。英文：このアプリで翻訳。",
+      "nameJa": "世阿弥"
     },
     {
       "id": "osler-concentration",
@@ -379,7 +396,8 @@
       "verification": "primary",
       "plate": "benzene",
       "rights": "Public domain in Japan: the author (Canada) died in 1919; the life + 50-year term ended on 31 Dec 1969, and the wartime extension for works from Canada (3,794 days) ran until 1980-05-20. This was before 30 Dec 2018, so the extension to 70 years does not apply. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者（カナダ）は1919年没。死後50年の保護期間は1969年12月31日まで、カナダの著作物への戦時加算（3,794日）を加えても1980-05-20まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者（カナダ）は1919年没。死後50年の保護期間は1969年12月31日まで、カナダの著作物への戦時加算（3,794日）を加えても1980-05-20まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。",
+      "nameJa": "ウィリアム・オスラー"
     },
     {
       "type": "quote",
@@ -406,7 +424,8 @@
       "note": "A summary of the simile, not a verbatim quotation. In the text the Buddha asks whether a harp (vīṇā) with strings too tight, too slack, or evenly tuned is resonant and playable, and concludes: “accāraddhavīriyaṁ uddhaccāya saṁvattati, atisithilavīriyaṁ kosajjāya saṁvattati” (too forceful an effort leads to restlessness; too slack, to laziness).",
       "noteJa": "たとえ話の要約で、経典の逐語的な引用ではない。経典では、弦が張りすぎ・緩すぎ・ほどよい竪琴（ヴィーナー）がよく鳴るかを問い、「努力が強すぎれば落ち着きを失い、緩すぎれば怠惰になる」と結んでいる。",
       "plate": "zeta",
-      "yearsJa": "紀元前5世紀ごろ"
+      "yearsJa": "紀元前5世紀ごろ",
+      "nameJa": "ブッダ（ゴータマ・シッダッタ）"
     },
     {
       "id": "whitehead-ordered-fact",
@@ -425,7 +444,8 @@
       "verification": "primary",
       "plate": "mandelbrot",
       "rights": "Public domain in Japan: the author (UK) died in 1947; the life + 50-year term ended on 31 Dec 1997, and the wartime extension for works from the UK (3,794 days) ran until 2008-05-21. This was before 30 Dec 2018, so the extension to 70 years does not apply. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者（イギリス）は1947年没。死後50年の保護期間は1997年12月31日まで、イギリスの著作物への戦時加算（3,794日）を加えても2008-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者（イギリス）は1947年没。死後50年の保護期間は1997年12月31日まで、イギリスの著作物への戦時加算（3,794日）を加えても2008-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。",
+      "nameJa": "アルフレッド・ノース・ホワイトヘッド"
     },
     {
       "id": "newton-shoulders",
@@ -444,7 +464,8 @@
       "verification": "primary",
       "plate": "saturn",
       "rights": "Public domain in Japan: the author died in 1727; even counting life + 50 years, protection would have ended in 1777, long before the wartime extensions. English: the original English text. The manuscript photograph is not reproduced in the app; only the words are quoted.",
-      "rightsJa": "日本で保護期間満了：著者は1727年没。死後50年で数えても1777年に満了しており、戦時加算の対象外。英文：原文の英語。原本の写真はアプリに載せず、文言だけを引用している。"
+      "rightsJa": "日本で保護期間満了：著者は1727年没。死後50年で数えても1777年に満了しており、戦時加算の対象外。英文：原文の英語。原本の写真はアプリに載せず、文言だけを引用している。",
+      "nameJa": "アイザック・ニュートン"
     },
     {
       "id": "james-automatism",
@@ -463,7 +484,8 @@
       "verification": "primary",
       "plate": "lorenz",
       "rights": "Public domain in Japan: the author (USA) died in 1910; the life + 50-year term ended on 31 Dec 1960, and the wartime extension for works from the USA (3,794 days) ran until 1971-05-21. This was before 30 Dec 2018, so the extension to 70 years does not apply. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者（アメリカ）は1910年没。死後50年の保護期間は1960年12月31日まで、アメリカの著作物への戦時加算（3,794日）を加えても1971-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者（アメリカ）は1910年没。死後50年の保護期間は1960年12月31日まで、アメリカの著作物への戦時加算（3,794日）を加えても1971-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。",
+      "nameJa": "ウィリアム・ジェームズ"
     },
     {
       "id": "osler-load",
@@ -482,7 +504,8 @@
       "verification": "primary",
       "plate": "sunrise",
       "rights": "Public domain in Japan: the author (Canada) died in 1919; the life + 50-year term ended on 31 Dec 1969, and the wartime extension for works from Canada (3,794 days) ran until 1980-05-20. This was before 30 Dec 2018, so the extension to 70 years does not apply. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者（カナダ）は1919年没。死後50年の保護期間は1969年12月31日まで、カナダの著作物への戦時加算（3,794日）を加えても1980-05-20まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者（カナダ）は1919年没。死後50年の保護期間は1969年12月31日まで、カナダの著作物への戦時加算（3,794日）を加えても1980-05-20まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。",
+      "nameJa": "ウィリアム・オスラー"
     },
     {
       "id": "carlyle-at-hand",
@@ -503,7 +526,8 @@
       "rightsJa": "日本で保護期間満了：カーライルは1881年没、オスラーは1919年没（死後50年に英国の戦時加算を加えても1980年に満了）。英文は原文の英語。",
       "gloss": "Words of Carlyle’s that William Osler quoted in his 1913 address A Way of Life. The wording follows Osler’s quotation; it has not been checked against Carlyle’s own text.",
       "glossJa": "ウィリアム・オスラーが1913年の講演『生き方』で引用した、カーライルの一文。文言はオスラーの引用によるもので、カーライル本人の原典では確認していない。",
-      "plate": "earthrise"
+      "plate": "earthrise",
+      "nameJa": "トーマス・カーライル"
     },
     {
       "id": "hilbert-ignorabimus",
@@ -524,7 +548,8 @@
       "verification": "primary",
       "plate": "zeta",
       "rights": "Public domain in Japan: the author (Germany) died in 1943; the life + 50-year term ended on 31 Dec 1993 (works from Germany receive no wartime extension). This was before 30 Dec 2018, so the extension to 70 years does not apply. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者（ドイツ）は1943年没。死後50年の保護期間は1993年12月31日まで（ドイツの著作物は戦時加算の対象外）。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。"
+      "rightsJa": "日本で保護期間満了：著者（ドイツ）は1943年没。死後50年の保護期間は1993年12月31日まで（ドイツの著作物は戦時加算の対象外）。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。",
+      "nameJa": "ダフィット・ヒルベルト"
     },
     {
       "type": "quote",
@@ -546,7 +571,8 @@
       "source": "Dhammapada, verse 81. Pali text: SuttaCentral, dhp81.",
       "sourceUrl": "https://suttacentral.net/dhp76-89",
       "plate": "saturn-eclipse",
-      "yearsJa": "紀元前5世紀ごろ"
+      "yearsJa": "紀元前5世紀ごろ",
+      "nameJa": "ブッダ（ゴータマ・シッダッタ）"
     },
     {
       "id": "lovelace-loom",
@@ -567,7 +593,8 @@
       "rights": "Public domain in Japan: the author died in 1852; even counting life + 50 years, protection would have ended in 1902, long before the wartime extensions. English: the original English text.",
       "rightsJa": "日本で保護期間満了：著者は1852年没。死後50年で数えても1902年に満了しており、戦時加算の対象外。英文：原文の英語。",
       "headline": "Patterns born of mathematics",
-      "headlineJa": "数式から生まれる模様"
+      "headlineJa": "数式から生まれる模様",
+      "nameJa": "エイダ・ラブレス"
     },
     {
       "id": "ford-failure",
@@ -586,7 +613,8 @@
       "verification": "primary",
       "plate": "crew1-launch",
       "rights": "Public domain in Japan: Ford and his co-author Samuel Crowther (USA) both died in 1947; the life + 50-year term ended on 31 Dec 1997, and the wartime extension for works from the USA (3,794 days) ran until 2008-05-20. This was before 30 Dec 2018, so the extension to 70 years does not apply. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：フォードと共著者のサミュエル・クラウザー（アメリカ）はどちらも1947年没。死後50年の保護期間は1997年12月31日まで、アメリカの著作物への戦時加算（3,794日）を加えても2008-05-20まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：フォードと共著者のサミュエル・クラウザー（アメリカ）はどちらも1947年没。死後50年の保護期間は1997年12月31日まで、アメリカの著作物への戦時加算（3,794日）を加えても2008-05-20まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。",
+      "nameJa": "ヘンリー・フォード"
     },
     {
       "id": "schumann-diligence",
@@ -608,7 +636,8 @@
       "verification": "primary",
       "plate": "buddhabrot",
       "rights": "Public domain in Japan: the author died in 1856; even counting life + 50 years, protection ended in 1906, long before the wartime extensions. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者は1856年没。死後50年で数えても1906年に満了しており、戦時加算の対象外。英文：原文からこのアプリで翻訳。"
+      "rightsJa": "日本で保護期間満了：著者は1856年没。死後50年で数えても1906年に満了しており、戦時加算の対象外。英文：原文からこのアプリで翻訳。",
+      "nameJa": "ロベルト・シューマン"
     },
     {
       "type": "quote",
@@ -632,7 +661,8 @@
       "note": "“Much learning” translates bāhusacca, literally “having heard much” — learning in an age when teaching was spoken. The sutta lists many blessings, verse by verse; this is one of them.",
       "noteJa": "「広く学ぶこと」の原語バーフサッチャは、直訳すると「多くを聞いたこと」（教えが口伝えだった時代の学び）。この経は「最高の幸い」を一偈ずつ数え上げており、これはその一つ。",
       "plate": "andromeda",
-      "yearsJa": "紀元前5世紀ごろ"
+      "yearsJa": "紀元前5世紀ごろ",
+      "nameJa": "ブッダ（ゴータマ・シッダッタ）"
     },
     {
       "id": "confucius-think",
@@ -654,7 +684,8 @@
       "verification": "primary",
       "plate": "cosmic-cliffs",
       "rights": "Public domain: an ancient text. English: James Legge (d. 1897), whose translation is also out of copyright.",
-      "rightsJa": "パブリックドメイン：古典の本文。英文：James Legge（1897年没）の訳（訳者の権利も満了）。"
+      "rightsJa": "パブリックドメイン：古典の本文。英文：James Legge（1897年没）の訳（訳者の権利も満了）。",
+      "nameJa": "孔子"
     },
     {
       "id": "hilbert-difficult",
@@ -673,7 +704,8 @@
       "verification": "primary",
       "plate": "lorenz",
       "rights": "Public domain in Japan: the author (Germany) died in 1943; the life + 50-year term ended on 31 Dec 1993 (works from Germany receive no wartime extension). This was before 30 Dec 2018, so the extension to 70 years does not apply. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者（ドイツ）は1943年没。死後50年の保護期間は1993年12月31日まで（ドイツの著作物は戦時加算の対象外）。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。"
+      "rightsJa": "日本で保護期間満了：著者（ドイツ）は1943年没。死後50年の保護期間は1993年12月31日まで（ドイツの著作物は戦時加算の対象外）。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。",
+      "nameJa": "ダフィット・ヒルベルト"
     },
     {
       "id": "kelvin-measure",
@@ -690,7 +722,8 @@
       "verification": "primary",
       "plate": "jupiter",
       "rights": "Public domain in Japan: the author (the UK) died in 1907; the life + 50-year term ended on 31 Dec 1957, and the wartime extension for works from the UK (3,794 days) ran until 1968-05-21. This was before 30 Dec 2018, so the extension to 70 years does not apply. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者（イギリス）は1907年没。死後50年の保護期間は1957年12月31日まで、イギリスの著作物への戦時加算（3,794日）を加えても1968-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者（イギリス）は1907年没。死後50年の保護期間は1957年12月31日まで、イギリスの著作物への戦時加算（3,794日）を加えても1968-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。",
+      "nameJa": "ウィリアム・トムソン（ケルヴィン卿）"
     },
     {
       "id": "poincare-criticize",
@@ -710,7 +743,8 @@
       "verification": "primary",
       "plate": "zeta",
       "rights": "Public domain in Japan: the author (France) died in 1912; the life + 50-year term ended on 31 Dec 1962, and the wartime extension for works from France (3,794 days) ran until 1973-05-21. This was before 30 Dec 2018, so the extension to 70 years does not apply. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者（フランス）は1912年没。死後50年の保護期間は1962年12月31日まで、フランスの著作物への戦時加算（3,794日）を加えても1973-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。"
+      "rightsJa": "日本で保護期間満了：著者（フランス）は1912年没。死後50年の保護期間は1962年12月31日まで、フランスの著作物への戦時加算（3,794日）を加えても1973-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。",
+      "nameJa": "アンリ・ポアンカレ"
     },
     {
       "id": "pasteur-prepared",
@@ -729,7 +763,8 @@
       "verification": "primary",
       "plate": "benzene",
       "rights": "Public domain in Japan: the author (France) died in 1895; the life + 50-year term ended on 31 Dec 1945, and the wartime extension for works from France (3,794 days) ran until 1956-05-21. This was before 30 Dec 2018, so the extension to 70 years does not apply. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者（フランス）は1895年没。死後50年の保護期間は1945年12月31日まで、フランスの著作物への戦時加算（3,794日）を加えても1956-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。"
+      "rightsJa": "日本で保護期間満了：著者（フランス）は1895年没。死後50年の保護期間は1945年12月31日まで、フランスの著作物への戦時加算（3,794日）を加えても1956-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。",
+      "nameJa": "ルイ・パスツール"
     },
     {
       "id": "original-be-curious",
@@ -754,7 +789,8 @@
       "verification": "primary",
       "plate": "saturn-eclipse",
       "rights": "Public domain in Japan: the author died in 1889; even counting life + 50 years, protection would have ended in 1939, long before the wartime extensions. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者は1889年没。死後50年で数えても1939年に満了しており、戦時加算の対象外。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者は1889年没。死後50年で数えても1939年に満了しており、戦時加算の対象外。英文：原文の英語。",
+      "nameJa": "マリア・ミッチェル"
     },
     {
       "id": "beethoven-fate",
@@ -776,7 +812,8 @@
       "verification": "translation",
       "plate": "aurora",
       "rights": "Public domain in Japan: the author died in 1827 and the translator, Lady Wallace (UK), in 1878; both terms have long expired.",
-      "rightsJa": "日本で保護期間満了：著者は1827年没、訳者ウォレス夫人（イギリス）は1878年没。どちらも満了している。"
+      "rightsJa": "日本で保護期間満了：著者は1827年没、訳者ウォレス夫人（イギリス）は1878年没。どちらも満了している。",
+      "nameJa": "ルートヴィヒ・ヴァン・ベートーヴェン"
     },
     {
       "id": "darwin-qualities",
@@ -794,7 +831,8 @@
       "verification": "primary",
       "plate": "earthrise",
       "rights": "Public domain in Japan: the author died in 1882; even counting life + 50 years, protection would have ended in 1932, long before the wartime extensions. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者は1882年没。死後50年で数えても1932年に満了しており、戦時加算の対象外。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者は1882年没。死後50年で数えても1932年に満了しており、戦時加算の対象外。英文：原文の英語。",
+      "nameJa": "チャールズ・ダーウィン"
     },
     {
       "id": "smiles-failure",
@@ -813,7 +851,8 @@
       "verification": "primary",
       "plate": "buddhabrot",
       "rights": "Public domain in Japan: the author (UK) died in 1904; the life + 50-year term ended on 31 Dec 1954, and the wartime extension for works from the UK (3,794 days) ran until 1965-05-20. This was before 30 Dec 2018, so the extension to 70 years does not apply. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者（イギリス）は1904年没。死後50年の保護期間は1954年12月31日まで、イギリスの著作物への戦時加算（3,794日）を加えても1965-05-20まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者（イギリス）は1904年没。死後50年の保護期間は1954年12月31日まで、イギリスの著作物への戦時加算（3,794日）を加えても1965-05-20まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。",
+      "nameJa": "サミュエル・スマイルズ"
     },
     {
       "id": "pascal-reed",
@@ -832,7 +871,8 @@
       "verification": "primary",
       "plate": "andromeda",
       "rights": "Public domain in Japan: the author died in 1662; even counting life + 50 years, protection would have ended in 1712, long before the wartime extensions. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者は1662年没。死後50年で数えても1712年に満了しており、戦時加算の対象外。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。"
+      "rightsJa": "日本で保護期間満了：著者は1662年没。死後50年で数えても1712年に満了しており、戦時加算の対象外。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。",
+      "nameJa": "ブレーズ・パスカル"
     },
     {
       "id": "hilbert-street",
@@ -853,7 +893,8 @@
       "verification": "primary",
       "plate": "mandelbrot",
       "rights": "Public domain in Japan: the author (Germany) died in 1943; the life + 50-year term ended on 31 Dec 1993 (works from Germany receive no wartime extension). This was before 30 Dec 2018, so the extension to 70 years does not apply. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者（ドイツ）は1943年没。死後50年の保護期間は1993年12月31日まで（ドイツの著作物は戦時加算の対象外）。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。"
+      "rightsJa": "日本で保護期間満了：著者（ドイツ）は1943年没。死後50年の保護期間は1993年12月31日まで（ドイツの著作物は戦時加算の対象外）。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。",
+      "nameJa": "ダフィット・ヒルベルト"
     },
     {
       "id": "newton-rule-one",
@@ -871,7 +912,8 @@
       "verification": "primary",
       "plate": "saturn",
       "rights": "Public domain in Japan: the author died in 1727; even counting life + 50 years, protection would have ended in 1777, long before the wartime extensions. English: Andrew Motte’s translation (1729); Motte died in 1734, so it is also in the public domain.",
-      "rightsJa": "日本で保護期間満了：著者は1727年没。死後50年で数えても1777年に満了しており、戦時加算の対象外。英文：Andrew Motte の英訳（1729年）。訳者は1734年没で、こちらも保護期間満了。"
+      "rightsJa": "日本で保護期間満了：著者は1727年没。死後50年で数えても1777年に満了しており、戦時加算の対象外。英文：Andrew Motte の英訳（1729年）。訳者は1734年没で、こちらも保護期間満了。",
+      "nameJa": "アイザック・ニュートン"
     },
     {
       "id": "fourier-language",
@@ -895,7 +937,8 @@
       "verification": "primary",
       "plate": "zeta",
       "rights": "Public domain in Japan: the author died in 1830; even counting life + 50 years, protection would have ended in 1880, long before the wartime extensions. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者は1830年没。死後50年で数えても1880年に満了しており、戦時加算の対象外。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。"
+      "rightsJa": "日本で保護期間満了：著者は1830年没。死後50年で数えても1880年に満了しており、戦時加算の対象外。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。",
+      "nameJa": "ジョゼフ・フーリエ"
     },
     {
       "id": "terada-fuji",
@@ -916,7 +959,8 @@
       "verification": "primary",
       "plate": "sunrise",
       "rights": "Public domain in Japan: the author (Japan) died in 1935; the life + 50-year term ended on 31 Dec 1985 (no wartime extension applies to Japanese works). This was before 30 Dec 2018, so the extension to 70 years does not apply. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者（日本）は1935年没。死後50年の保護期間は1985年12月31日まで（日本の著作物に戦時加算はない）。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文（日本語）からこのアプリで翻訳。日本語は原文。"
+      "rightsJa": "日本で保護期間満了：著者（日本）は1935年没。死後50年の保護期間は1985年12月31日まで（日本の著作物に戦時加算はない）。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文（日本語）からこのアプリで翻訳。日本語は原文。",
+      "nameJa": "寺田寅彦"
     },
     {
       "id": "curie-things",
@@ -937,7 +981,8 @@
       "verification": "primary",
       "plate": "benzene",
       "rights": "Public domain in Japan: the author (France) died in 1934; the life + 50-year term ended on 31 Dec 1984, and the wartime extension for works from France (3,794 days) ran until 1995-05-22. This was before 30 Dec 2018, so the extension to 70 years does not apply. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者（フランス）は1934年没。死後50年の保護期間は1984年12月31日まで、フランスの著作物への戦時加算（3,794日）を加えても1995-05-22まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。"
+      "rightsJa": "日本で保護期間満了：著者（フランス）は1934年没。死後50年の保護期間は1984年12月31日まで、フランスの著作物への戦時加算（3,794日）を加えても1995-05-22まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。",
+      "nameJa": "マリー・キュリー"
     },
     {
       "id": "riemann-roots",
@@ -960,7 +1005,8 @@
       "verification": "primary",
       "plate": "zeta",
       "rights": "Public domain in Japan: the author died in 1866; even counting life + 50 years, protection would have ended in 1916, long before the wartime extensions. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者は1866年没。死後50年で数えても1916年に満了しており、戦時加算の対象外。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。"
+      "rightsJa": "日本で保護期間満了：著者は1866年没。死後50年で数えても1916年に満了しており、戦時加算の対象外。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。",
+      "nameJa": "ベルンハルト・リーマン"
     },
     {
       "id": "jfk-moon",
@@ -981,7 +1027,8 @@
       "verification": "primary",
       "plate": "crew1-launch",
       "rights": "A public political speech, which may be freely used under Article 40 of the Japanese Copyright Act. English: the original English text.",
-      "rightsJa": "公開の場で行われた政治上の演説で、著作権法40条により自由に利用できる。英文：原文の英語。"
+      "rightsJa": "公開の場で行われた政治上の演説で、著作権法40条により自由に利用できる。英文：原文の英語。",
+      "nameJa": "ジョン・F・ケネディ"
     },
     {
       "id": "poincare-intuition",
@@ -1000,7 +1047,8 @@
       "verification": "primary",
       "plate": "lorenz",
       "rights": "Public domain in Japan: the author (France) died in 1912; the life + 50-year term ended on 31 Dec 1962, and the wartime extension for works from France (3,794 days) ran until 1973-05-21. This was before 30 Dec 2018, so the extension to 70 years does not apply. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者（フランス）は1912年没。死後50年の保護期間は1962年12月31日まで、フランスの著作物への戦時加算（3,794日）を加えても1973-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。"
+      "rightsJa": "日本で保護期間満了：著者（フランス）は1912年没。死後50年の保護期間は1962年12月31日まで、フランスの著作物への戦時加算（3,794日）を加えても1973-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。",
+      "nameJa": "アンリ・ポアンカレ"
     },
     {
       "id": "darwin-hypothesis",
@@ -1017,7 +1065,8 @@
       "verification": "primary",
       "plate": "saturn-eclipse",
       "rights": "Public domain in Japan: the author died in 1882; even counting life + 50 years, protection would have ended in 1932, long before the wartime extensions. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者は1882年没。死後50年で数えても1932年に満了しており、戦時加算の対象外。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者は1882年没。死後50年で数えても1932年に満了しており、戦時加算の対象外。英文：原文の英語。",
+      "nameJa": "チャールズ・ダーウィン"
     },
     {
       "id": "huxley-little-child",
@@ -1034,7 +1083,8 @@
       "verification": "primary",
       "plate": "m87",
       "rights": "Public domain in Japan: the author (the UK) died in 1895; the life + 50-year term ended on 31 Dec 1945, and the wartime extension for works from the UK (3,794 days) ran until 1956-05-21. This was before 30 Dec 2018, so the extension to 70 years does not apply. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者（イギリス）は1895年没。死後50年の保護期間は1945年12月31日まで、イギリスの著作物への戦時加算（3,794日）を加えても1956-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者（イギリス）は1895年没。死後50年の保護期間は1945年12月31日まで、イギリスの著作物への戦時加算（3,794日）を加えても1956-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。",
+      "nameJa": "トマス・ヘンリー・ハクスリー"
     },
     {
       "id": "poincare-unconscious-machine",
@@ -1055,7 +1105,8 @@
       "verification": "primary",
       "plate": "buddhabrot",
       "rights": "Public domain in Japan: the author (France) died in 1912; the life + 50-year term ended on 31 Dec 1962, and the wartime extension for works from France (3,794 days) ran until 1973-05-21. This was before 30 Dec 2018, so the extension to 70 years does not apply. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者（フランス）は1912年没。死後50年の保護期間は1962年12月31日まで、フランスの著作物への戦時加算（3,794日）を加えても1973-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。"
+      "rightsJa": "日本で保護期間満了：著者（フランス）は1912年没。死後50年の保護期間は1962年12月31日まで、フランスの著作物への戦時加算（3,794日）を加えても1973-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。",
+      "nameJa": "アンリ・ポアンカレ"
     },
     {
       "id": "huxley-islet",
@@ -1072,7 +1123,8 @@
       "verification": "primary",
       "plate": "hudf",
       "rights": "Public domain in Japan: the author (the UK) died in 1895; the life + 50-year term ended on 31 Dec 1945, and the wartime extension for works from the UK (3,794 days) ran until 1956-05-21. This was before 30 Dec 2018, so the extension to 70 years does not apply. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者（イギリス）は1895年没。死後50年の保護期間は1945年12月31日まで、イギリスの著作物への戦時加算（3,794日）を加えても1956-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者（イギリス）は1895年没。死後50年の保護期間は1945年12月31日まで、イギリスの著作物への戦時加算（3,794日）を加えても1956-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。",
+      "nameJa": "トマス・ヘンリー・ハクスリー"
     },
     {
       "id": "marcus-be-such",
@@ -1092,7 +1144,8 @@
       "verification": "primary",
       "plate": "sunrise",
       "rights": "Public domain: an ancient text. English: George Long (d. 1879), whose translation is also out of copyright.",
-      "rightsJa": "パブリックドメイン：古典の本文。英文：George Long（1879年没）の訳（訳者の権利も満了）。"
+      "rightsJa": "パブリックドメイン：古典の本文。英文：George Long（1879年没）の訳（訳者の権利も満了）。",
+      "nameJa": "マルクス・アウレリウス"
     },
     {
       "id": "mitchell-imagination",
@@ -1109,7 +1162,8 @@
       "verification": "primary",
       "plate": "pillars",
       "rights": "Public domain in Japan: the author died in 1889; even counting life + 50 years, protection would have ended in 1939, long before the wartime extensions. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者は1889年没。死後50年で数えても1939年に満了しており、戦時加算の対象外。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者は1889年没。死後50年で数えても1939年に満了しており、戦時加算の対象外。英文：原文の英語。",
+      "nameJa": "マリア・ミッチェル"
     },
     {
       "id": "gauss-queen",
@@ -1130,7 +1184,8 @@
       "verification": "primary",
       "plate": "zeta",
       "rights": "Public domain in Japan: the author died in 1855; even counting life + 50 years, protection would have ended in 1905, long before the wartime extensions. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者は1855年没。死後50年で数えても1905年に満了しており、戦時加算の対象外。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。"
+      "rightsJa": "日本で保護期間満了：著者は1855年没。死後50年で数えても1905年に満了しており、戦時加算の対象外。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。",
+      "nameJa": "カール・フリードリヒ・ガウス"
     },
     {
       "id": "galileo-book",
@@ -1151,7 +1206,8 @@
       "verification": "primary",
       "plate": "jupiter",
       "rights": "Public domain in Japan: the author died in 1642; even counting life + 50 years, protection would have ended in 1692, long before the wartime extensions. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者は1642年没。死後50年で数えても1692年に満了しており、戦時加算の対象外。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。"
+      "rightsJa": "日本で保護期間満了：著者は1642年没。死後50年で数えても1692年に満了しており、戦時加算の対象外。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。",
+      "nameJa": "ガリレオ・ガリレイ"
     },
     {
       "id": "holmes-direction",
@@ -1170,7 +1226,8 @@
       "verification": "primary",
       "plate": "earthrise",
       "rights": "Public domain in Japan: the author (USA) died in 1894; the life + 50-year term ended on 31 Dec 1944, and the wartime extension for works from the USA (3,794 days) ran until 1955-05-21. This was before 30 Dec 2018, so the extension to 70 years does not apply. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者（アメリカ）は1894年没。死後50年の保護期間は1944年12月31日まで、アメリカの著作物への戦時加算（3,794日）を加えても1955-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者（アメリカ）は1894年没。死後50年の保護期間は1944年12月31日まで、アメリカの著作物への戦時加算（3,794日）を加えても1955-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。",
+      "nameJa": "オリヴァー・ウェンデル・ホームズ（父）"
     },
     {
       "id": "leonardo-iron",
@@ -1188,7 +1245,8 @@
       "verification": "primary",
       "plate": "cosmic-cliffs",
       "rights": "Public domain in Japan: the author died in 1519; the translator, Jean Paul Richter (Germany), died in 1937, and the life + 50-year term ended in 1987 (no wartime extension applies to works from Germany).",
-      "rightsJa": "日本で保護期間満了：著者は1519年没。訳者リヒター（ドイツ）は1937年没で、死後50年の1987年に満了（ドイツの著作物に戦時加算はない）。"
+      "rightsJa": "日本で保護期間満了：著者は1519年没。訳者リヒター（ドイツ）は1937年没で、死後50年の1987年に満了（ドイツの著作物に戦時加算はない）。",
+      "nameJa": "レオナルド・ダ・ヴィンチ"
     },
     {
       "id": "faraday-wonderful",
@@ -1207,7 +1265,8 @@
       "verification": "primary",
       "plate": "aurora",
       "rights": "Public domain in Japan: the author died in 1867; even counting life + 50 years, protection would have ended in 1917, long before the wartime extensions. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者は1867年没。死後50年で数えても1917年に満了しており、戦時加算の対象外。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者は1867年没。死後50年で数えても1917年に満了しており、戦時加算の対象外。英文：原文の英語。",
+      "nameJa": "マイケル・ファラデー"
     },
     {
       "id": "tr-arena",
@@ -1228,7 +1287,8 @@
       "verification": "primary",
       "plate": "crew1-launch",
       "rights": "Public domain in Japan: the author (USA) died in 1919; the life + 50-year term ended on 31 Dec 1969, and the wartime extension for works from the USA (3,794 days) ran until 1980-05-20. This was before 30 Dec 2018, so the extension to 70 years does not apply. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者（アメリカ）は1919年没。死後50年の保護期間は1969年12月31日まで、アメリカの著作物への戦時加算（3,794日）を加えても1980-05-20まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者（アメリカ）は1919年没。死後50年の保護期間は1969年12月31日まで、アメリカの著作物への戦時加算（3,794日）を加えても1980-05-20まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。",
+      "nameJa": "セオドア・ルーズベルト"
     },
     {
       "id": "vardon-rest",
@@ -1249,7 +1309,8 @@
       "verification": "primary",
       "plate": "saturn",
       "rights": "Public domain in Japan: the author (UK) died in 1937; the life + 50-year term ended on 31 Dec 1987, and the wartime extension for works from the UK (3,794 days) ran until 1998-05-20. This was before 30 Dec 2018, so the extension to 70 years does not apply. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者（イギリス）は1937年没。死後50年の保護期間は1987年12月31日まで、イギリスの著作物への戦時加算（3,794日）を加えても1998-05-20まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者（イギリス）は1937年没。死後50年の保護期間は1987年12月31日まで、イギリスの著作物への戦時加算（3,794日）を加えても1998-05-20まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。",
+      "nameJa": "ハリー・バードン"
     },
     {
       "id": "seneca-dare",
@@ -1271,7 +1332,8 @@
       "verification": "primary",
       "plate": "pillars",
       "rights": "Public domain: an ancient text. English: translated for this app from the original.",
-      "rightsJa": "パブリックドメイン：古典の本文。英文：原文からこのアプリで翻訳。"
+      "rightsJa": "パブリックドメイン：古典の本文。英文：原文からこのアプリで翻訳。",
+      "nameJa": "セネカ"
     },
     {
       "id": "james-fine-morning",
@@ -1290,7 +1352,8 @@
       "verification": "primary",
       "plate": "sunrise",
       "rights": "Public domain in Japan: the author (USA) died in 1910; the life + 50-year term ended on 31 Dec 1960, and the wartime extension for works from the USA (3,794 days) ran until 1971-05-21. This was before 30 Dec 2018, so the extension to 70 years does not apply. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者（アメリカ）は1910年没。死後50年の保護期間は1960年12月31日まで、アメリカの著作物への戦時加算（3,794日）を加えても1971-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者（アメリカ）は1910年没。死後50年の保護期間は1960年12月31日まで、アメリカの著作物への戦時加算（3,794日）を加えても1971-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。",
+      "nameJa": "ウィリアム・ジェームズ"
     },
     {
       "id": "franklin-better",
@@ -1309,7 +1372,8 @@
       "verification": "primary",
       "plate": "mandelbrot",
       "rights": "Public domain in Japan: the author died in 1790; even counting life + 50 years, protection ended in 1840, long before the wartime extensions. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者は1790年没。死後50年で数えても1840年に満了しており、戦時加算の対象外。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者は1790年没。死後50年で数えても1840年に満了しており、戦時加算の対象外。英文：原文の英語。",
+      "nameJa": "ベンジャミン・フランクリン"
     },
     {
       "id": "gauss-learning",
@@ -1328,7 +1392,8 @@
       "verification": "primary",
       "plate": "lorenz",
       "rights": "Public domain in Japan: the author died in 1855; even counting life + 50 years, protection would have ended in 1905, long before the wartime extensions. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者は1855年没。死後50年で数えても1905年に満了しており、戦時加算の対象外。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。"
+      "rightsJa": "日本で保護期間満了：著者は1855年没。死後50年で数えても1905年に満了しており、戦時加算の対象外。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。",
+      "nameJa": "カール・フリードリヒ・ガウス"
     },
     {
       "id": "terada-nature",
@@ -1347,7 +1412,8 @@
       "verification": "primary",
       "plate": "saturn-eclipse",
       "rights": "Public domain in Japan: the author (Japan) died in 1935; the life + 50-year term ended on 31 Dec 1985 (no wartime extension applies to Japanese works). This was before 30 Dec 2018, so the extension to 70 years does not apply. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者（日本）は1935年没。死後50年の保護期間は1985年12月31日まで（日本の著作物に戦時加算はない）。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文（日本語）からこのアプリで翻訳。日本語は原文。"
+      "rightsJa": "日本で保護期間満了：著者（日本）は1935年没。死後50年の保護期間は1985年12月31日まで（日本の著作物に戦時加算はない）。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文（日本語）からこのアプリで翻訳。日本語は原文。",
+      "nameJa": "寺田寅彦"
     },
     {
       "id": "washington-obstacles",
@@ -1364,7 +1430,8 @@
       "verification": "primary",
       "plate": "m87",
       "rights": "Public domain in Japan: the author (USA) died in 1915; the life + 50-year term ended on 31 Dec 1965, and the wartime extension for works from the USA (3,794 days) ran until 1976-05-20. This was before 30 Dec 2018, so the extension to 70 years does not apply. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者（アメリカ）は1915年没。死後50年の保護期間は1965年12月31日まで、アメリカの著作物への戦時加算（3,794日）を加えても1976-05-20まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者（アメリカ）は1915年没。死後50年の保護期間は1965年12月31日まで、アメリカの著作物への戦時加算（3,794日）を加えても1976-05-20まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。",
+      "nameJa": "ブッカー・T・ワシントン"
     },
     {
       "id": "kenji-unfinished",
@@ -1385,7 +1452,8 @@
       "verification": "primary",
       "plate": "andromeda",
       "rights": "Public domain in Japan: the author (Japan) died in 1933; the life + 50-year term ended on 31 Dec 1983 (no wartime extension applies to Japanese works). This was before 30 Dec 2018, so the extension to 70 years does not apply. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者（日本）は1933年没。死後50年の保護期間は1983年12月31日まで（日本の著作物に戦時加算はない）。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文（日本語）からこのアプリで翻訳。日本語は原文。"
+      "rightsJa": "日本で保護期間満了：著者（日本）は1933年没。死後50年の保護期間は1983年12月31日まで（日本の著作物に戦時加算はない）。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文（日本語）からこのアプリで翻訳。日本語は原文。",
+      "nameJa": "宮沢賢治"
     },
     {
       "id": "descartes-slowly",
@@ -1406,7 +1474,8 @@
       "verification": "primary",
       "plate": "benzene",
       "rights": "Public domain in Japan: the author died in 1650; even counting life + 50 years, protection would have ended in 1700, long before the wartime extensions. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者は1650年没。死後50年で数えても1700年に満了しており、戦時加算の対象外。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。"
+      "rightsJa": "日本で保護期間満了：著者は1650年没。死後50年で数えても1700年に満了しており、戦時加算の対象外。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。",
+      "nameJa": "ルネ・デカルト"
     },
     {
       "id": "dewey-growing",
@@ -1425,7 +1494,8 @@
       "verification": "primary",
       "plate": "cosmic-cliffs",
       "rights": "Public domain in Japan: the author (USA) died in 1952; the life + 50-year term ended on 31 Dec 2002, and the wartime extension for works from the USA (3,794 days) ran until 2013-05-20. This was before 30 Dec 2018, so the extension to 70 years does not apply. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者（アメリカ）は1952年没。死後50年の保護期間は2002年12月31日まで、アメリカの著作物への戦時加算（3,794日）を加えても2013-05-20まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者（アメリカ）は1952年没。死後50年の保護期間は2002年12月31日まで、アメリカの著作物への戦時加算（3,794日）を加えても2013-05-20まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。",
+      "nameJa": "ジョン・デューイ"
     },
     {
       "id": "mitchell-not-to-see",
@@ -1444,7 +1514,8 @@
       "verification": "primary",
       "plate": "saturn",
       "rights": "Public domain in Japan: the author died in 1889; even counting life + 50 years, protection would have ended in 1939, long before the wartime extensions. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者は1889年没。死後50年で数えても1939年に満了しており、戦時加算の対象外。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者は1889年没。死後50年で数えても1939年に満了しており、戦時加算の対象外。英文：原文の英語。",
+      "nameJa": "マリア・ミッチェル"
     },
     {
       "id": "terada-fear-rightly",
@@ -1463,7 +1534,8 @@
       "verification": "primary",
       "plate": "jupiter",
       "rights": "Public domain in Japan: the author (Japan) died in 1935; the life + 50-year term ended on 31 Dec 1985 (no wartime extension applies to Japanese works). This was before 30 Dec 2018, so the extension to 70 years does not apply. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者（日本）は1935年没。死後50年の保護期間は1985年12月31日まで（日本の著作物に戦時加算はない）。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文（日本語）からこのアプリで翻訳。日本語は原文。"
+      "rightsJa": "日本で保護期間満了：著者（日本）は1935年没。死後50年の保護期間は1985年12月31日まで（日本の著作物に戦時加算はない）。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文（日本語）からこのアプリで翻訳。日本語は原文。",
+      "nameJa": "寺田寅彦"
     },
     {
       "id": "osler-repose",
@@ -1486,7 +1558,8 @@
       "verification": "primary",
       "plate": "sunrise",
       "rights": "Public domain in Japan: the author (Canada) died in 1919; the life + 50-year term ended on 31 Dec 1969, and the wartime extension for works from Canada (3,794 days) ran until 1980-05-20. This was before 30 Dec 2018, so the extension to 70 years does not apply. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者（カナダ）は1919年没。死後50年の保護期間は1969年12月31日まで、カナダの著作物への戦時加算（3,794日）を加えても1980-05-20まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者（カナダ）は1919年没。死後50年の保護期間は1969年12月31日まで、カナダの著作物への戦時加算（3,794日）を加えても1980-05-20まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文の英語。",
+      "nameJa": "ウィリアム・オスラー"
     },
     {
       "id": "kano-tsukushite",
@@ -1509,7 +1582,8 @@
       "verification": "commentary",
       "plate": "buddhabrot",
       "rights": "Public domain in Japan: the author (Japan) died in 1938; the life + 50-year term ended on 31 Dec 1988 (no wartime extension applies to Japanese works). This was before 30 Dec 2018, so the extension to 70 years does not apply. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者（日本）は1938年没。死後50年の保護期間は1988年12月31日まで（日本の著作物に戦時加算はない）。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文（日本語）からこのアプリで翻訳。日本語は原文。"
+      "rightsJa": "日本で保護期間満了：著者（日本）は1938年没。死後50年の保護期間は1988年12月31日まで（日本の著作物に戦時加算はない）。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文（日本語）からこのアプリで翻訳。日本語は原文。",
+      "nameJa": "嘉納治五郎"
     },
     {
       "id": "darwin-worked-hard",
@@ -1528,7 +1602,8 @@
       "verification": "primary",
       "plate": "earthrise",
       "rights": "Public domain in Japan: the author died in 1882; even counting life + 50 years, protection would have ended in 1932, long before the wartime extensions. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者は1882年没。死後50年で数えても1932年に満了しており、戦時加算の対象外。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者は1882年没。死後50年で数えても1932年に満了しており、戦時加算の対象外。英文：原文の英語。",
+      "nameJa": "チャールズ・ダーウィン"
     },
     {
       "id": "musk-first-principles",
@@ -1550,7 +1625,8 @@
       "verification": "summary",
       "plate": "crew1-launch",
       "rights": "A summary written for this app; no words are quoted at length.",
-      "rightsJa": "このアプリで書いた要約で、本人の言葉を長く引用していない。"
+      "rightsJa": "このアプリで書いた要約で、本人の言葉を長く引用していない。",
+      "nameJa": "イーロン・マスク"
     },
     {
       "id": "aristotle-wonder",
@@ -1570,7 +1646,8 @@
       "verification": "primary",
       "plate": "pillars",
       "rights": "Public domain: an ancient text. English: translated for this app from the original.",
-      "rightsJa": "パブリックドメイン：古典の本文。英文：原文からこのアプリで翻訳。"
+      "rightsJa": "パブリックドメイン：古典の本文。英文：原文からこのアプリで翻訳。",
+      "nameJa": "アリストテレス"
     },
     {
       "id": "kant-starry-heavens",
@@ -1589,7 +1666,8 @@
       "verification": "primary",
       "plate": "hudf",
       "rights": "Public domain in Japan: the author died in 1804; even counting life + 50 years, protection would have ended in 1854, long before the wartime extensions. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者は1804年没。死後50年で数えても1854年に満了しており、戦時加算の対象外。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。"
+      "rightsJa": "日本で保護期間満了：著者は1804年没。死後50年で数えても1854年に満了しており、戦時加算の対象外。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。",
+      "nameJa": "イマヌエル・カント"
     },
     {
       "id": "hilbert-inexhaustible",
@@ -1608,7 +1686,8 @@
       "verification": "primary",
       "plate": "mandelbrot",
       "rights": "Public domain in Japan: the author (Germany) died in 1943; the life + 50-year term ended on 31 Dec 1993 (works from Germany receive no wartime extension). This was before 30 Dec 2018, so the extension to 70 years does not apply. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者（ドイツ）は1943年没。死後50年の保護期間は1993年12月31日まで（ドイツの著作物は戦時加算の対象外）。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。"
+      "rightsJa": "日本で保護期間満了：著者（ドイツ）は1943年没。死後50年の保護期間は1993年12月31日まで（ドイツの著作物は戦時加算の対象外）。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。",
+      "nameJa": "ダフィット・ヒルベルト"
     },
     {
       "id": "maxwell-ignorance",
@@ -1629,7 +1708,8 @@
       "verification": "primary",
       "plate": "saturn",
       "rights": "Public domain in Japan: the author died in 1879; even counting life + 50 years, protection ended in 1929, long before the wartime extensions. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：著者は1879年没。死後50年で数えても1929年に満了しており、戦時加算の対象外。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：著者は1879年没。死後50年で数えても1929年に満了しており、戦時加算の対象外。英文：原文の英語。",
+      "nameJa": "ジェームズ・クラーク・マクスウェル"
     },
     {
       "id": "herschel-seeing",
@@ -1650,7 +1730,8 @@
       "verification": "quoted",
       "plate": "andromeda",
       "rights": "Public domain in Japan: Herschel died in 1822, and Agnes M. Clerke (UK) died in 1907; both terms have long expired, wartime extension included. English: the original English text.",
-      "rightsJa": "日本で保護期間満了：ハーシェルは1822年没、伝記の著者クラーク（イギリス）は1907年没。戦時加算を含めても、どちらも満了している。英文：原文の英語。"
+      "rightsJa": "日本で保護期間満了：ハーシェルは1822年没、伝記の著者クラーク（イギリス）は1907年没。戦時加算を含めても、どちらも満了している。英文：原文の英語。",
+      "nameJa": "ウィリアム・ハーシェル"
     },
     {
       "id": "poincare-flash",
@@ -1669,7 +1750,8 @@
       "verification": "primary",
       "plate": "aurora",
       "rights": "Public domain in Japan: the author (France) died in 1912; the life + 50-year term ended on 31 Dec 1962, and the wartime extension for works from France (3,794 days) ran until 1973-05-21. This was before 30 Dec 2018, so the extension to 70 years does not apply. English: translated for this app from the original.",
-      "rightsJa": "日本で保護期間満了：著者（フランス）は1912年没。死後50年の保護期間は1962年12月31日まで、フランスの著作物への戦時加算（3,794日）を加えても1973-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。"
+      "rightsJa": "日本で保護期間満了：著者（フランス）は1912年没。死後50年の保護期間は1962年12月31日まで、フランスの著作物への戦時加算（3,794日）を加えても1973-05-21まで。2018年12月30日の70年への延長より前に満了しているため、延長されない。英文：原文からこのアプリで翻訳（翻訳者の権利の問題なし）。",
+      "nameJa": "アンリ・ポアンカレ"
     }
   ]
 }

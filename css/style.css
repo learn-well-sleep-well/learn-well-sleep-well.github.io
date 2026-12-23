@@ -564,3 +564,8 @@ body.lang-en .night-cite { margin-top: -30px; }
 .night-help summary::before { content: "+ "; }
 .night-help[open] summary::before { content: "− "; }
 .night-help p { margin: 8px 0; }
+
+/* Name at the top of “About & source” */
+.about-quote p.about-name { margin: 12px 0 6px; color: var(--ink); }
+.about-name strong { display: block; font-family: var(--serif, serif); font-weight: 500; font-size: 17px; letter-spacing: 0.03em; }
+.about-name .about-orig { display: block; font-size: 12.5px; color: var(--ink-3, #8a96a8); margin-top: 2px; }

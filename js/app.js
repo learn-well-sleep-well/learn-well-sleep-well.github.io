@@ -436,6 +436,14 @@ function quoteWords(e, byline) {
 /** The byline: names stay in their usual spelling; a Japanese byline is used where one is given (the Buddha: “as handed down in old scriptures”). */
 const authorName = (e) => (isJa() && e.authorJa ? e.authorJa : e.author);
 
+/** The name at the top of “About & source”: in Japanese mode the Japanese name, with the original spelling and years below. */
+function aboutName(e) {
+  const name = e.author.replace(/ \(as handed down in early Buddhist texts\)$/, '');
+  return isJa() && e.nameJa
+    ? `<p class="about-name"><strong lang="ja">${esc(e.nameJa)}</strong><span class="about-orig" lang="en">${esc(name)} · ${esc(e.yearsJa || e.years)}</span></p>`
+    : `<p class="about-name"><strong>${esc(name)}</strong><span class="about-orig">${esc(e.years)}</span></p>`;
+}
+
 /** First line of a quote for lists: the main text in the current language. */
 const listText = (e) => (isJa() ? e.ja : e.text);
 
@@ -447,6 +455,7 @@ function renderQuote(e, { withPlate, label: numLabel, after = '' }) {
   const note = isJa() && e.noteJa ? e.noteJa : e.note;
   const about = e.type === 'quote' ? `<details class="about-quote">
       <summary>${L('About & source', '人物と出典')}</summary>
+      ${aboutName(e)}
       <p>${esc(isJa() && e.bioJa ? e.bioJa : e.bio)}</p>
       ${e.original && !e.jaIsOriginal ? `<p class="original-label">${L('Original text', '原文')}</p><p class="original" lang="${e.originalLang || (/[äöüß]/.test(e.original) ? 'de' : /[àâçéèêëîïôûùœ’]/.test(e.original) ? 'fr' : 'it')}">${esc(e.original)}</p>` : ''}
       <dl>
