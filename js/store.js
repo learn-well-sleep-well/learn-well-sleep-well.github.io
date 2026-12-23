@@ -61,15 +61,18 @@ export const DEFAULT_EXAMS = [
   },
 ];
 
-/* Which set of default countdowns a saved setting has seen: 2 = the family trip and the birthday were added. */
-export const COUNTDOWN_SET = 2;
+/*
+ * Which set of default countdowns a saved setting has seen: 2 = the family trip and the birthday were added,
+ * 3 = the results countdown is shown by default (it can still be turned off in Settings).
+ */
+export const COUNTDOWN_SET = 3;
 
-/* Results announcement. Off unless turned on in Settings: the app never asks for the result. */
+/* Results announcement: shown by default (2026-12-23, at the family's request); can be turned off in Settings. The app never asks for the result. */
 export const DEFAULT_RESULTS = {
   en: 'Kyoto University · Results posted',
   ja: '京都大学 合格発表',
   date: '2027-03-10',
-  show: false,
+  show: true,
 };
 
 export const DEFAULT_SETTINGS = {
@@ -146,15 +149,16 @@ export function cleanSettings(s) {
       }
     }
   } else out.exams = clone(d.exams);
-  out.countdownSet = COUNTDOWN_SET;
   const r = s.results && typeof s.results === 'object' ? s.results : {};
   out.results = {
     ...clone(d.results),
     ...(typeof r.en === 'string' && r.en.trim() ? { en: r.en.trim().slice(0, 80) } : {}),
     ...(typeof r.ja === 'string' && r.ja.trim() ? { ja: r.ja.trim().slice(0, 80) } : {}),
     date: isYmd(r.date) ? r.date : d.results.date,
-    show: r.show === true,
+    // Settings saved before set 3 had it off by default: turn it on once; after that, the choice in Settings stays.
+    show: s.countdownSet >= 3 && typeof r.show === 'boolean' ? r.show : true,
   };
+  out.countdownSet = COUNTDOWN_SET;
   return out;
 }
 
