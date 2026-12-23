@@ -1,6 +1,6 @@
 // よく学び、よく眠れ。(Learn Well, Sleep Well.) — offline support. Change VERSION whenever files change, so phones pick up the update.
 // The cache holds only the app's own files. Records, favorites and settings are in localStorage and are never touched here.
-const VERSION = 'learnwell-2026-12-23-11';
+const VERSION = 'learnwell-2026-12-23-12';
 const FILES = [
   './',
   'index.html',
@@ -48,8 +48,9 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      // Only this app's own old caches (names start with "learnwell-"): other apps on the same site keep theirs.
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('learnwell-') && k !== VERSION).map((k) => caches.delete(k))))
+      // Only this app's own old caches ("learnwell-…", and "sapere-…" from before the app was renamed):
+      // other apps on the same site keep theirs.
+      .then((keys) => Promise.all(keys.filter((k) => /^(learnwell|sapere)-/.test(k) && k !== VERSION).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
