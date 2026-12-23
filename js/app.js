@@ -678,7 +678,7 @@ function rhythmCard() {
       <p class="rh-h">${L(en, ja)}<span class="rh-n">${L(`${R[k].mornings} mornings`, `${R[k].mornings}日分`)}</span></p>
       <p class="k">${L('Average wake-up', '平均起床時刻')}</p><p class="v">${hmOr(R[k].wake)}</p>
       <p class="k">${L('Average bedtime', '平均就床時刻')}</p><p class="v">${hmOr(R[k].bed)}</p>
-      <p class="k">${L('Average estimated sleep', '平均推定睡眠時間')}</p><p class="v small">${range(R[k].sleep)}</p>
+      <p class="k">${L('Average estimated sleep duration', '平均推定睡眠時間')}</p><p class="v small">${range(R[k].sleep)}</p>
     </div>`;
   const d = R.wakeDiff;
   const diff = d == null
@@ -809,10 +809,10 @@ function averagesCard(t, g) {
     ? `<p class="short-note">${L(`Over the past 7 days, your estimated sleep averaged less than your ${g}-hour guide. An earlier night now and then may help.`, `直近7日間の推定睡眠時間の平均は、目安の${g}時間に届いていないようです。ときどき早めに休めるといいですね。`)}</p>`
     : '';
   return `<section class="card averages">
-    <h2>${L('Average estimated sleep', '推定睡眠時間の平均')}</h2>
+    <h2>${L('Average estimated sleep duration', '平均推定睡眠時間')}</h2>
     ${row(7)}${row(30)}
     ${week}
-    <p class="quiet">${L('Only nights with an estimate are averaged. Days without a record are left out, never counted as zero.', '推定睡眠時間の出ている夜だけで平均しています。記録のない日は0時間とせず、平均から除いています。')}</p>
+    <p class="quiet">${L('An estimate, not a measurement: worked out from your bedtime and wake-up taps and your answer about how long it took to fall asleep, the same way as each morning’s estimate. Nights with no estimate (no answer about falling asleep) and days without a record are left out, never counted as zero.', '実際の睡眠を測ったものではなく、記録から計算した推定値です。毎朝の推定睡眠時間と同じ方法（就床・起床の時刻と、寝つくまでの時間の回答）で求めた値を平均しています。寝つきの回答がなく推定できない夜と、記録のない日は、0時間とせず平均から除いています。')}</p>
   </section>`;
 }
 
