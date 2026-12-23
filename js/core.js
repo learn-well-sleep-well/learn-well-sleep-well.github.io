@@ -85,19 +85,34 @@ export function examStatus(exam, todayJst) {
 
 /**
  * What the countdown card shows on a JST date.
- * - Exams: each shown exam, until the last of them is over. Once every shown exam is
- *   finished, the exam countdown ends and none of them appear.
+ * - Exams (type 'exam', the default): each shown exam, until the last of them is over. Once every shown
+ *   exam is finished, the exam countdown ends and none of them appear. A finished exam is shown (as
+ *   finished) only beside an exam still to come within 60 days of it, so an exam set for a later year
+ *   does not keep this year's finished ones on the screen.
+ * - Important days (type 'day', added in Settings): shown up to and including the day, then not shown.
  * - Results: only if turned on (settings.results.show), and only up to and including
  *   the day itself. Nothing afterwards: the app never asks for, or refers to, the result.
  * Returns [{ kind: 'exam' | 'results', item, status }].
  */
 export function countdownItems(settings, todayJst) {
   const out = [];
-  const exams = (settings.exams || []).filter((e) => e.show);
-  const st = exams.map((e) => examStatus(e, todayJst));
-  if (st.some((x) => x.state === 'upcoming' || x.state === 'today')) {
-    exams.forEach((e, i) => { if (st[i].state !== 'invalid') out.push({ kind: 'exam', item: e, status: st[i] }); });
-  }
+  const items = (settings.exams || []).filter((e) => e.show);
+  const st = items.map((e) => examStatus(e, todayJst));
+  const live = (x) => x.state === 'upcoming' || x.state === 'today';
+  const isExam = (e) => e.type !== 'day';
+  const endOf = (e) => (isYmd(e.end) && e.end >= e.start ? e.end : e.start);
+  const comingExams = items.filter((e, i) => isExam(e) && live(st[i]));
+  items.forEach((e, i) => {
+    const s = st[i];
+    if (s.state === 'invalid') return;
+    if (!isExam(e)) {
+      if (live(s)) out.push({ kind: 'day', item: e, status: s });
+      return;
+    }
+    if (live(s) || (s.state === 'done' && comingExams.some((c) => diffDays(endOf(e), c.start) <= 60))) {
+      out.push({ kind: 'exam', item: e, status: s });
+    }
+  });
   const r = settings.results;
   if (r && r.show && isYmd(r.date)) {
     const s = examStatus({ start: r.date, end: r.date }, todayJst);

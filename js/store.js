@@ -17,9 +17,13 @@ const KEY = {
  * Exams for the countdown (2026-12-23: Kyoto University by default, at the family's request).
  * The names and dates can be changed in Settings; changes are kept on this device only.
  */
+/** At most this many countdowns (exams and important days) in Settings. */
+export const MAX_COUNTDOWNS = 12;
+
 export const DEFAULT_EXAMS = [
   {
     id: 'kyotsu',
+    type: 'exam',
     en: 'Common Test for University Admissions',
     ja: '大学入学共通テスト',
     start: '2027-01-16',
@@ -28,6 +32,7 @@ export const DEFAULT_EXAMS = [
   },
   {
     id: 'second',
+    type: 'exam',
     en: 'Kyoto University · Faculty of Science (first stage)',
     ja: '京都大学 理学部（前期日程）',
     start: '2027-02-25',
@@ -102,12 +107,14 @@ export function cleanSettings(s) {
       .filter((e) => e && isYmd(e.start))
       .map((e) => ({
         id: String(e.id || Math.random().toString(36).slice(2)),
+        type: e.type === 'day' ? 'day' : 'exam',
         en: String(e.en || 'Exam').slice(0, 80),
         ja: String(e.ja || '').slice(0, 80),
         start: e.start,
         end: isYmd(e.end) && e.end >= e.start ? e.end : e.start,
         show: e.show !== false,
-      }));
+      }))
+      .slice(0, MAX_COUNTDOWNS);
   } else out.exams = clone(d.exams);
   const r = s.results && typeof s.results === 'object' ? s.results : {};
   out.results = {

@@ -175,7 +175,7 @@ const fieldName = (f) => (isJa() ? f.split(' · ').map((x) => FIELD_JA[x] || x).
 /** One piece of interface text in the current language (falls back to English if there is no Japanese). */
 const L = (en, ja) => (isJa() && ja ? `<span class="t" lang="ja">${ja}</span>` : `<span class="en">${en}</span>`);
 /** A name shown in both languages in Japanese mode (Japanese first), English only in English mode. */
-const P = (en, ja) => (isJa() && ja ? `${esc(ja)}<span class="sub" lang="en">${esc(en)}</span>` : esc(en));
+const P = (en, ja) => (isJa() && ja ? `${esc(ja)}${en && en !== ja ? `<span class="sub" lang="en">${esc(en)}</span>` : ''}` : esc(en));
 /** Plain text (no markup) in the current language: for confirm() and aria-labels. */
 const T = (en, ja) => (isJa() && ja ? ja : en);
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -507,10 +507,10 @@ function countdownCard() {
     }
     if (st.state === 'upcoming') {
       main = `<p class="cd-num">${isJa() ? '<span class="u">あと</span> ' : ''}<span class="n">${st.days}</span> <span class="u">${isJa() ? '日' : st.days === 1 ? 'day' : 'days'}</span></p>
-        <p class="cd-sub">${L('until the first day', '初日まで')}</p>`;
+        <p class="cd-sub">${kind === 'day' && e.end === e.start ? L('to go', 'その日まで') : L('until the first day', '初日まで')}</p>`;
     } else if (st.state === 'today') {
       main = `<p class="cd-today">${L(st.of > 1 ? `Today · day ${st.day} of ${st.of}` : 'Today', st.of > 1 ? `本日 · ${st.of}日間のうち${st.day}日目` : '本日')}</p>
-        <p class="cd-sub">${L('Take it one question at a time.', '一問ずつ、落ち着いて。')}</p>`;
+        ${kind === 'day' ? '' : `<p class="cd-sub">${L('Take it one question at a time.', '一問ずつ、落ち着いて。')}</p>`}`;
     } else if (st.state === 'done') {
       main = `<p class="cd-done">${L('Completed', '終了')}</p><p class="cd-sub">${L('Well done.', 'おつかれさまでした。')}</p>`;
     }
@@ -935,13 +935,21 @@ function viewQuotes() {
 /* --------------------------------------------------------------- settings */
 function viewSettings() {
   const s = state.settings;
-  const exams = s.exams.map((e, i) => `<fieldset class="exam">
+  const exams = s.exams.map((e, i) => {
+    const day = e.type === 'day';
+    return `<fieldset class="exam">
       <legend>${P(e.en, e.ja)}</legend>
       <label class="row">${L('Name', '名前')} <input type="text" name="exam-name-${i}" value="${esc(isJa() ? e.ja || e.en : e.en)}" maxlength="80" autocomplete="off"></label>
-      <label class="row">${L('First day', '初日')} <input type="date" name="exam-start-${i}" value="${e.start}"></label>
-      <label class="row">${L('Last day', '最終日')} <input type="date" name="exam-end-${i}" value="${e.end}"></label>
+      <label class="row">${L('Kind', '種類')} <select name="exam-type-${i}">
+        <option value="exam" ${day ? '' : 'selected'}>${T('Exam', '試験')}</option>
+        <option value="day" ${day ? 'selected' : ''}>${T('Important day', '大切な日')}</option>
+      </select></label>
+      <label class="row">${day ? L('Date', '日付') : L('First day', '初日')} <input type="date" name="exam-start-${i}" value="${e.start}"></label>
+      <label class="row">${day ? L('Last day (if several days)', '最終日（数日続くとき）') : L('Last day', '最終日')} <input type="date" name="exam-end-${i}" value="${e.end === e.start && day ? '' : e.end}"></label>
       <label class="row switch">${L('Show', '表示する')} <input type="checkbox" name="exam-show-${i}" ${e.show ? 'checked' : ''}></label>
-    </fieldset>`).join('');
+      <button class="link small danger" type="button" data-action="delete-countdown" data-i="${i}">${L('Remove this countdown', 'このカウントダウンを削除')}</button>
+    </fieldset>`;
+  }).join('');
   return `<header class="page-head"><p class="eyebrow">${L('Preferences', '')}</p><h1>${L('Settings', '設定')}</h1></header>
   <form class="card settings" data-form="lang" aria-label="${T('Display language', '表示言語')}">
     <h2>${L('Display language', '表示言語')}</h2>
@@ -971,7 +979,8 @@ function viewSettings() {
       <label class="row switch">${L('Show', '表示する')} <input type="checkbox" name="results-show" ${s.results.show ? 'checked' : ''}></label>
       <p class="quiet">${L('Off unless you turn it on. It counts down to the day and disappears afterwards; the app never asks about the result.', '表示したいときだけオンにしてください（初期状態はオフ）。発表日まで数え、その翌日からは表示しません。結果を入力する欄はありません。')}</p>
     </fieldset>
-    <p class="quiet">${L('The exam countdown ends once the last exam is over.', '試験のカウントダウンは、最後の試験が終わると表示されなくなります。')}</p>
+    ${s.exams.length < S.MAX_COUNTDOWNS ? `<button class="btn-quiet" type="button" data-action="add-countdown">${L('Add a countdown', 'カウントダウンを追加')}</button>` : ''}
+    <p class="quiet">${L('Exams: shown until the last exam is over. Important days (a birthday, a trip, any day you are looking forward to): shown until the day itself. Remember to press Save.', '試験：最後の試験が終わると表示されなくなります。大切な日（誕生日・旅行・楽しみな日など）：その日まで表示します。変更したら「保存」を押してください。')}</p>
     <button class="link small" type="button" data-action="reset-exams">${L('Restore the original dates', '日程を初期値に戻す')}</button>
 
     <div class="save-row"><button class="btn-primary" type="submit">${L('Save', '保存')}</button></div>
@@ -1118,6 +1127,14 @@ function setLanguage(lang) {
 }
 
 function saveSettingsForm(form) {
+  S.saveSettings(readSettingsForm(form));
+  state.settings = S.loadSettings();
+  render();
+  toast(L('Saved.', '保存しました。'));
+}
+
+/** Settings as filled in on the form (not saved yet). */
+function readSettingsForm(form) {
   const f = new FormData(form);
   const s = clone(state.settings);
   const oldBed = C.hmToMin(s.bedtime), oldRest = C.hmToMin(s.restStart);
@@ -1138,15 +1155,13 @@ function saveSettingsForm(form) {
   s.exams = s.exams.map((e, i) => ({
     ...e,
     ...named(e, `exam-name-${i}`),
+    type: f.get(`exam-type-${i}`) === 'day' ? 'day' : 'exam',
     start: f.get(`exam-start-${i}`) || e.start,
-    end: f.get(`exam-end-${i}`) || f.get(`exam-start-${i}`) || e.end,
+    end: f.get(`exam-end-${i}`) || f.get(`exam-start-${i}`) || e.start,
     show: f.get(`exam-show-${i}`) === 'on',
   }));
   s.results = { ...s.results, ...named(s.results, 'results-name'), date: f.get('results-date') || s.results.date, show: f.get('results-show') === 'on' };
-  S.saveSettings(s);
-  state.settings = S.loadSettings();
-  render();
-  toast(L('Saved.', '保存しました。'));
+  return s;
 }
 
 function saveEditForm(form) {
@@ -1286,11 +1301,33 @@ document.addEventListener('click', (ev) => {
     case 'cal':
       state.calMonth = el.dataset.v;
       return render();
+    case 'add-countdown':
+    case 'delete-countdown': {
+      // Keep what has been typed on the form so far, then add or remove one countdown.
+      const form = el.closest('form');
+      const s = form ? readSettingsForm(form) : clone(state.settings);
+      if (el.dataset.action === 'add-countdown') {
+        s.exams.push({ id: `c${Date.now().toString(36)}`, type: 'day', ja: T('Countdown', 'カウントダウン'), en: T('Countdown', 'カウントダウン'), start: C.addDays(C.ymdJST(now()), 30), end: C.addDays(C.ymdJST(now()), 30), show: true });
+      } else {
+        const e = s.exams[Number(el.dataset.i)];
+        if (!e || !confirm(T(`Remove “${e.en}”?`, `「${e.ja || e.en}」を削除しますか？`))) return;
+        s.exams.splice(Number(el.dataset.i), 1);
+      }
+      S.saveSettings(s);
+      state.settings = S.loadSettings();
+      render();
+      if (el.dataset.action === 'add-countdown') {
+        const inputs = document.querySelectorAll('input[name^="exam-name-"]');
+        const last = inputs[inputs.length - 1];
+        if (last) { last.focus(); last.select(); }
+      }
+      return toast(el.dataset.action === 'add-countdown' ? L('Added. Set the name and date, then Save.', '追加しました。名前と日付を入れて「保存」を押してください。') : L('Removed.', '削除しました。'));
+    }
     case 'reset-exams':
-      // Dates only: names he has typed stay.
-      state.settings.exams = S.DEFAULT_EXAMS.map((d, i) => {
-        const cur = state.settings.exams[i];
-        return cur ? { ...clone(d), en: cur.en, ja: cur.ja } : clone(d);
+      // Dates of the original exams only: names typed, and countdowns added later, stay.
+      state.settings.exams = state.settings.exams.map((e) => {
+        const d = S.DEFAULT_EXAMS.find((x) => x.id === e.id);
+        return d ? { ...e, start: d.start, end: d.end } : e;
       });
       state.settings.results = { ...state.settings.results, date: S.DEFAULT_RESULTS.date };
       S.saveSettings(state.settings);
