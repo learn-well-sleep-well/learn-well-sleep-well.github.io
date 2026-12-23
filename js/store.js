@@ -14,9 +14,8 @@ const KEY = {
 };
 
 /*
- * Exams for the countdown. The published files carry only general names (no school, no person):
- * the names can be changed in Settings, and are kept on this device only.
- * National and public universities hold the first-stage individual exams from 25 February 2027.
+ * Exams for the countdown (2026-12-23: Kyoto University by default, at the family's request).
+ * The names and dates can be changed in Settings; changes are kept on this device only.
  */
 export const DEFAULT_EXAMS = [
   {
@@ -29,8 +28,8 @@ export const DEFAULT_EXAMS = [
   },
   {
     id: 'second',
-    en: 'University entrance exam (first stage)',
-    ja: '個別学力検査（前期日程）',
+    en: 'Kyoto University · Faculty of Science (first stage)',
+    ja: '京都大学 理学部（前期日程）',
     start: '2027-02-25',
     end: '2027-02-26',
     show: true,
@@ -39,8 +38,8 @@ export const DEFAULT_EXAMS = [
 
 /* Results announcement. Off unless turned on in Settings: the app never asks for the result. */
 export const DEFAULT_RESULTS = {
-  en: 'Results posted',
-  ja: '合格発表',
+  en: 'Kyoto University · Results posted',
+  ja: '京都大学 合格発表',
   date: '2027-03-10',
   show: false,
 };
