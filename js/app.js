@@ -421,6 +421,9 @@ function quoteWords(e, byline) {
     <p class="quote-ja" lang="ja" hidden>${esc(e.ja)}</p>`;
 }
 
+/** The byline: names stay in their usual spelling; a Japanese byline is used where one is given (the Buddha: “as handed down in old scriptures”). */
+const authorName = (e) => (isJa() && e.authorJa ? e.authorJa : e.author);
+
 /** First line of a quote for lists: the main text in the current language. */
 const listText = (e) => (isJa() ? e.ja : e.text);
 
@@ -440,7 +443,7 @@ function renderQuote(e, { withPlate, label: numLabel, after = '' }) {
         ${note ? `<dt>${L('Note', '注')}</dt><dd>${esc(note)}</dd>` : ''}
       </dl>
     </details>` : `<p class="original-note">${L('Written for this app. Not a quotation.', 'このアプリのために書いた言葉で、引用ではありません。')}</p>`;
-  const byline = e.type === 'quote' ? `<p class="author">${esc(e.author)} <span class="years">${esc(e.years)}</span></p>` : '';
+  const byline = e.type === 'quote' ? `<p class="author">${esc(authorName(e))} <span class="years">${esc(isJa() && e.yearsJa ? e.yearsJa : e.years)}</span></p>` : '';
   return `<article class="card quote ${e.type}" data-id="${e.id}">
     <p class="eyebrow">${label}<span class="num">${numLabel || ''}</span></p>
     ${quoteWords(e, byline)}
@@ -708,7 +711,7 @@ function favoritesPreview() {
   return `<section class="card fav-preview">
     <p class="eyebrow">${L('From your favorites', 'お気に入りから')}</p>
     <blockquote class="small" lang="${isJa() ? 'ja' : 'en'}">${esc(listText(e))}</blockquote>
-    ${e.author ? `<p class="author">${esc(e.author)}${e.summary ? ` <span class="years">${L('(summary)', '（要約）')}</span>` : ''}</p>` : ''}
+    ${e.author ? `<p class="author">${esc(authorName(e))}${e.summary ? ` <span class="years">${L('(summary)', '（要約）')}</span>` : ''}</p>` : ''}
     <a class="link" href="#quotes">${L(`All favorites (${favs.length})`, `お気に入り一覧（${favs.length}）`)}</a>
   </section>`;
 }
@@ -891,7 +894,7 @@ function viewQuotes() {
   for (let i = shown; i >= 0; i--) past.push(C.addDays(start, i));
   const item = (e, date) => `<li><button class="q-item" data-action="open-quote" data-id="${e.id}" ${date ? `data-date="${date}"` : ''}>
       <span class="q-text">${esc(listText(e))}</span>
-      <span class="q-meta">${e.type === 'quote' ? esc(e.author) + (e.summary ? L(' (summary)', '（要約）') : '') : T('This app', 'このアプリ')}${date ? ` · ${shortDate(date)}` : ''}</span>
+      <span class="q-meta">${e.type === 'quote' ? esc(authorName(e)) + (e.summary ? L(' (summary)', '（要約）') : '') : T('This app', 'このアプリ')}${date ? ` · ${shortDate(date)}` : ''}</span>
     </button></li>`;
   return `<header class="page-head"><p class="eyebrow">${L('Words', 'ことば')}</p><h1>${L('Quotes', '名言')}</h1></header>
   <section class="card">
