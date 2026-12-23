@@ -24,6 +24,7 @@ const state = {
   records: S.loadRecords(),
   pending: S.loadPending(),
   favorites: S.loadFavorites(),
+  mine: S.loadMine(),
   quotes: null,
   night: null,
   view: 'today',
@@ -919,6 +920,7 @@ function viewQuotes() {
       <span class="q-meta">${e.type === 'quote' ? esc(authorName(e)) + (e.summary ? L(' (summary)', '（要約）') : '') : T('This app', 'このアプリ')}${date ? ` · ${shortDate(date)}` : ''}</span>
     </button></li>`;
   return `<header class="page-head"><p class="eyebrow">${L('Words', 'ことば')}</p><h1>${L('Quotes', '名言')}</h1></header>
+  ${mineCard()}
   <section class="card">
     <h2>${L('Favorites', 'お気に入り')}</h2>
     ${favs.length ? `<ul class="q-list">${favs.map((e) => item(e)).join('')}</ul>` : `<p class="quiet">${L('Tap the bookmark on a quote to keep it here.', '名言のしおりをタップすると、ここに保存されます。')}</p>`}
@@ -930,6 +932,69 @@ function viewQuotes() {
       ? L(`The daily calendar ran from ${shortDate(start)} to ${shortDate(pos.lastDate)}. Every page stays here.`, `日めくりは ${shortDate(start)} から ${shortDate(pos.lastDate)} まででした。すべてのページをここで読めます。`)
       : L('A new one appears each morning. Future pages stay closed.', '毎朝1つずつ増えていきます。先の分は開けません。')}</p>
   </section>`;
+}
+
+/* -------------------------------------------------------- your own quotes */
+/** "— author, source" under one of your own quotes (empty when neither is filled in). */
+function mineByline(q) {
+  const src = q.source ? (isJa() ? `『${esc(q.source)}』` : `<cite>${esc(q.source)}</cite>`) : '';
+  if (!q.author && !src) return '';
+  return `<p class="mine-by">— ${esc(q.author)}${q.author && src ? (isJa() ? ' ' : ', ') : ''}${src}</p>`;
+}
+
+/** Your own quotes, newest first, always readable in full on the Quotes tab. */
+function mineCard() {
+  const list = [...state.mine].reverse();
+  return `<section class="card mine">
+    <h2>${L('My quotes', '自分の名言')}</h2>
+    ${list.length
+      ? `<ul class="mine-list">${list.map((q) => `<li>
+          <blockquote>${esc(q.text)}</blockquote>
+          ${mineByline(q)}
+          ${q.memo ? `<p class="mine-memo">${esc(q.memo)}</p>` : ''}
+          <button class="link small" data-action="edit-mine" data-id="${q.id}">${L('Edit', '編集')}</button>
+        </li>`).join('')}</ul>`
+      : `<p class="quiet">${L('Words you come across and want to keep. They are saved on this device only.', '出会って残しておきたい言葉を、ここに書きとめておけます。この端末の中にだけ保存されます。')}</p>`}
+    <button class="btn-quiet" data-action="add-mine">${L('Add a quote', '名言を追加')}</button>
+  </section>`;
+}
+
+function openMine(id) {
+  const q = id ? state.mine.find((x) => x.id === id) : null;
+  if (id && !q) return;
+  const dlg = $('#editor');
+  dlg.innerHTML = `<form method="dialog" data-form="mine" data-id="${q ? q.id : ''}" class="editor">
+    <h2>${q ? L('Edit quote', '名言を編集') : L('Add a quote', '名言を追加')}</h2>
+    <label class="row">${L('Words', 'ことば')} <textarea name="text" rows="4" maxlength="600" required>${q ? esc(q.text) : ''}</textarea></label>
+    <label class="row">${L('Who said it (optional)', '言った人（任意）')} <input type="text" name="author" maxlength="80" autocomplete="off" value="${q ? esc(q.author) : ''}"></label>
+    <label class="row">${L('Source (optional)', '出典（任意）')} <input type="text" name="source" maxlength="120" autocomplete="off" value="${q ? esc(q.source) : ''}"></label>
+    <label class="row">${L('Note (optional)', 'メモ（任意）')} <textarea name="memo" rows="3" maxlength="600" placeholder="${T('Why you chose it, where you found it…', '選んだ理由、見つけた場所など')}">${q ? esc(q.memo) : ''}</textarea></label>
+    <p class="form-error" role="alert"></p>
+    <div class="dlg-actions">
+      ${q ? `<button type="button" class="btn-quiet danger" data-action="delete-mine" data-id="${q.id}">${L('Delete', '削除')}</button>` : '<span></span>'}
+      <span class="gap"></span>
+      <button type="button" class="btn-quiet" data-action="close-dialog">${L('Cancel', 'キャンセル')}</button>
+      <button type="submit" class="btn-primary small" value="save">${L('Save', '保存')}</button>
+    </div>
+  </form>`;
+  dlg.showModal();
+}
+
+function saveMineForm(form) {
+  const f = new FormData(form);
+  const old = state.mine.find((x) => x.id === form.dataset.id);
+  const q = { id: form.dataset.id || S.newMineId(), added: old?.added, text: f.get('text'), author: f.get('author'), source: f.get('source'), memo: f.get('memo') };
+  try {
+    state.mine = S.putMine(state.mine, q);
+  } catch (e) {
+    $('.form-error', form).textContent = e.message === 'mine-full'
+      ? T(`You can keep up to ${S.MAX_MINE} quotes.`, `保存できるのは${S.MAX_MINE}件までです。`)
+      : T('Please write the words.', 'ことばを入力してください。');
+    return;
+  }
+  $('#editor').close();
+  render();
+  toast(L('Saved.', '保存しました。'));
 }
 
 /* --------------------------------------------------------------- settings */
@@ -993,7 +1058,7 @@ function viewSettings() {
 
   <section class="card">
     <h2>${L('Your data', 'データ')}</h2>
-    <p class="quiet">${L('Sleep records, favorites and settings are stored only on this device; nothing is sent anywhere. Updating the app keeps them, but resetting the device or clearing website data erases them — export a backup now and then.', '睡眠記録・お気に入り・設定は、この端末内にだけ保存され、外部には送信されません。アプリを更新しても消えませんが、端末の初期化やWebサイトデータの削除で消えるので、ときどきエクスポートしてください。')}</p>
+    <p class="quiet">${L('Sleep records, favorites, your own quotes and settings are stored only on this device; nothing is sent anywhere. Updating the app keeps them, but resetting the device or clearing website data erases them — export a backup now and then.', '睡眠記録・お気に入り・自分の名言・設定は、この端末内にだけ保存され、外部には送信されません。アプリを更新しても消えませんが、端末の初期化やWebサイトデータの削除で消えるので、ときどきエクスポートしてください。')}</p>
     <div class="btn-col">
       <button class="btn-quiet" data-action="export">${L('Export (JSON file)', 'エクスポート（JSONファイル）')}</button>
       <label class="btn-quiet file">${L('Import', 'インポート')}<input type="file" accept="application/json,.json" data-action="import" hidden></label>
@@ -1218,6 +1283,7 @@ async function importData(file) {
     state.settings = S.loadSettings();
     state.records = S.loadRecords();
     state.favorites = S.loadFavorites();
+    state.mine = S.loadMine();
     render();
     toast(L(`Imported ${added} records${skipped ? ` (${skipped} skipped)` : ''}.`, `${added}件を読み込みました${skipped ? `（${skipped}件は不正なため除外）` : ''}。`));
   } catch (e) {
@@ -1287,6 +1353,16 @@ document.addEventListener('click', (ev) => {
       return render();
     case 'edit': return openEditor(el.dataset.date);
     case 'open-quote': return openQuote(el.dataset.id, el.dataset.date);
+    case 'add-mine': return openMine();
+    case 'edit-mine': return openMine(el.dataset.id);
+    case 'delete-mine':
+      if (confirm(T('Delete this quote?', 'この名言を削除しますか？'))) {
+        state.mine = S.deleteMine(state.mine, el.dataset.id);
+        $('#editor').close();
+        render();
+        toast(L('Deleted.', '削除しました。'));
+      }
+      return;
     case 'close-dialog': return $('#editor').close();
     case 'delete-record':
       if (confirm(T('Delete this record?', 'この記録を削除しますか？'))) {
@@ -1343,12 +1419,13 @@ document.addEventListener('click', (ev) => {
       }
       return;
     case 'delete-all':
-      if (confirm(T('Delete all records, favorites and settings? This cannot be undone.', '記録・お気に入り・設定をすべて削除しますか？元に戻せません。'))) {
+      if (confirm(T('Delete all records, favorites, your own quotes and settings? This cannot be undone.', '記録・お気に入り・自分の名言・設定をすべて削除しますか？元に戻せません。'))) {
         S.deleteEverything();
         state.settings = S.loadSettings();
         state.records = {};
         state.pending = null;
         state.favorites = [];
+        state.mine = [];
         render();
       }
       return;
@@ -1374,6 +1451,7 @@ document.addEventListener('submit', (ev) => {
   ev.preventDefault();
   if (kind === 'settings') saveSettingsForm(form);
   else if (kind === 'edit') saveEditForm(form);
+  else if (kind === 'mine') saveMineForm(form);
   else if (kind === 'night-time') goodNight(bedtimeFromClock(new FormData(form).get('t')));
 });
 

@@ -11,6 +11,7 @@ const KEY = {
   records: 'sapere.sleep.v1',
   pending: 'sapere.pending.v1',
   favorites: 'sapere.favorites.v1',
+  mine: 'sapere.mine.v1', // quotes added on this device (2026-12-23)
 };
 
 /*
@@ -218,6 +219,45 @@ export const loadFavorites = () => {
 };
 export const saveFavorites = (f) => write(KEY.favorites, [...new Set(f)]);
 
+/* ------------------------------------------------------- your own quotes */
+
+/** At most this many of your own quotes, and the longest text kept for each field. */
+export const MAX_MINE = 300;
+const MINE_LEN = { text: 600, author: 80, source: 120, memo: 600 };
+
+/** A clean copy of one of your own quotes, or null if it has no words. */
+export function cleanMine(q) {
+  if (!q || typeof q !== 'object') return null;
+  const out = {};
+  for (const [k, n] of Object.entries(MINE_LEN)) out[k] = typeof q[k] === 'string' ? q[k].trim().slice(0, n) : '';
+  if (!out.text) return null;
+  out.id = typeof q.id === 'string' && /^m[\w-]{1,40}$/.test(q.id) ? q.id : newMineId();
+  out.added = isYmd(q.added) ? q.added : ymdLocal(Date.now());
+  return out;
+}
+export const newMineId = () => `m${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+export const loadMine = () => {
+  const m = read(KEY.mine, []);
+  return Array.isArray(m) ? m.map(cleanMine).filter(Boolean).slice(0, MAX_MINE) : [];
+};
+export const saveMine = (m) => write(KEY.mine, m.map(cleanMine).filter(Boolean).slice(0, MAX_MINE));
+
+/** Add or replace (same id) one quote. Returns the new list; throws 'mine-full' at the limit. */
+export function putMine(list, q) {
+  const c = cleanMine(q);
+  if (!c) throw new Error('mine-empty');
+  const i = list.findIndex((x) => x.id === c.id);
+  if (i < 0 && list.length >= MAX_MINE) throw new Error('mine-full');
+  const next = i < 0 ? [...list, c] : list.map((x, j) => (j === i ? c : x));
+  saveMine(next);
+  return next;
+}
+export function deleteMine(list, id) {
+  const next = list.filter((x) => x.id !== id);
+  saveMine(next);
+  return next;
+}
+
 /* ---------------------------------------------------------- export/import */
 
 export function exportAll() {
@@ -230,6 +270,7 @@ export function exportAll() {
     records: loadRecords(),
     pending: loadPending(),
     favorites: loadFavorites(),
+    mine: loadMine(),
   };
 }
 
@@ -252,6 +293,12 @@ export function importAll(data) {
   saveRecords(records);
   if (data.settings) saveSettings(data.settings);
   if (Array.isArray(data.favorites)) saveFavorites([...loadFavorites(), ...data.favorites]);
+  if (Array.isArray(data.mine)) {
+    // Same id: the file's version wins; quotes only on this device stay.
+    const fromFile = data.mine.map(cleanMine).filter(Boolean);
+    const ids = new Set(fromFile.map((q) => q.id));
+    saveMine([...loadMine().filter((q) => !ids.has(q.id)), ...fromFile]);
+  }
   return { added, skipped };
 }
 
