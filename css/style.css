@@ -556,3 +556,11 @@ body.lang-en .night-cite { margin-top: -30px; }
 .hero figcaption { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.6); }
 .hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 90px; z-index: 1; background: linear-gradient(180deg, rgba(5, 8, 15, 0.55), rgba(5, 8, 15, 0)); pointer-events: none; }
 .hero figcaption { z-index: 2; }
+
+/* Night: “If you can't sleep” (folded, quiet, no animation) */
+.night-help { margin-top: 28px; max-width: 30ch; text-align: left; color: #9aa8bc; font-size: 14px; line-height: 1.8; }
+.night-help summary { cursor: pointer; text-align: center; color: #9aa8bc; font-size: 14px; list-style: none; padding: 8px 0; }
+.night-help summary::-webkit-details-marker { display: none; }
+.night-help summary::before { content: "+ "; }
+.night-help[open] summary::before { content: "− "; }
+.night-help p { margin: 8px 0; }

@@ -309,6 +309,7 @@ function viewNight(resting) {
         ${now() - p.bedAt < 2 * 3600000 ? `<button class="link" data-action="good-morning">${L('Good morning', 'おはよう')}</button>` : ''}
       </div>
       ${nightTimeForm()}
+      ${nightHelp()}
     </section>`;
   }
   return `<section class="night">
@@ -321,7 +322,18 @@ function viewNight(resting) {
       <button class="link" data-action="day-view">${L('Open the app', 'アプリを開く')}</button>
     </div>
     ${nightTimeForm()}
+    ${nightHelp()}
   </section>`;
+}
+
+/** “If you can’t sleep”: short, folded, no timer — and a reminder to put the phone down. */
+function nightHelp() {
+  return `<details class="night-help">
+    <summary>${L('If you can’t sleep', '眠れないときは')}</summary>
+    <p>${L('If you start to feel anxious about not sleeping, there is no need to force it. Get up and sit somewhere safe and calm, and do something quiet, such as reading a paper book. When you feel sleepy again, go back to bed.', '眠れなくて焦ってきたら、無理に眠ろうとしなくて大丈夫です。いったん布団を出て、安全で落ち着ける場所で、紙の本を読むなど静かに過ごしましょう。眠気が戻ってきたら、布団に入りましょう。')}</p>
+    <p>${L('Leave the phone where it is.', 'スマートフォンは置いたままにしましょう。')}</p>
+    <p class="quiet">${L('If you often can’t sleep, talk to your family or a doctor.', '眠れない日が続くときは、家族や医師に相談してください。')}</p>
+  </details>`;
 }
 
 /** Night message: Japanese first in Japanese mode, with the English below; English only in English mode. */
@@ -693,11 +705,12 @@ function rhythmCard() {
 }
 
 function latencyQuestion(date) {
-  const chips = Object.entries(C.LATENCY)
+  const chips = C.latencyChoices()
     .map(([k, v]) => `<button class="chip" data-action="latency" data-date="${date}" data-v="${k}">${L(v.en, v.ja)}</button>`)
     .join('');
   return `<div class="latency">
     <p class="q">${L('How long do you think it took you to fall asleep?', '昨夜、眠りにつくまでにどのくらいかかったと思いますか？')}</p>
+    <p class="quiet">${L('A rough guess is fine.', 'だいたいの感覚で大丈夫です。')}</p>
     <div class="chips">${chips}</div>
     <button class="link small" data-action="skip-latency" data-date="${date}">${L('Skip', 'スキップ')}</button>
   </div>`;
@@ -1021,7 +1034,7 @@ function openEditor(date) {
     <label class="row">${L('Got up', '起床')} <input type="datetime-local" name="wakeAt" value="${toDtLocal(wakeDefault)}" required></label>
     <fieldset class="lat">
       <legend>${L('Time to fall asleep (your guess)', '眠りにつくまでの時間（感覚で）')}</legend>
-      ${Object.entries(C.LATENCY).map(([k, v]) => `<label class="chip-radio"><input type="radio" name="latency" value="${k}" ${lat === k ? 'checked' : ''}><span>${L(v.en, v.ja)}</span></label>`).join('')}
+      ${C.latencyChoices(lat).map(([k, v]) => `<label class="chip-radio"><input type="radio" name="latency" value="${k}" ${lat === k ? 'checked' : ''}><span>${L(v.en, v.ja)}</span></label>`).join('')}
       <label class="chip-radio"><input type="radio" name="latency" value="" ${lat === '' ? 'checked' : ''}><span>${L('No answer', '未回答')}</span></label>
     </fieldset>
     <details ${r?.onsetAt != null || r?.awakeMin != null ? 'open' : ''}>

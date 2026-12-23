@@ -179,13 +179,27 @@ export function nightIndex(nowMs, startDate, count) {
 /* ------------------------------------------------------------------ sleep */
 
 /** How long it took to fall asleep, as the person estimated it (minutes). */
+/*
+ * The morning question: roughly how long it took to fall asleep (a guess, never a measurement).
+ * range: [min, max) minutes; max null = no upper end ("3 hours or more"), so only an upper end of
+ * sleep can be estimated. Time awake later in the night is separate (awakeMin) and subtracted once.
+ * '60+' ("over an hour") was the last choice until 2026-12-23. It is kept, with its own meaning, for
+ * earlier records — never read as "1 to 2 hours" — but is no longer offered (legacy).
+ */
 export const LATENCY = {
-  immediate: { range: [0, 15], en: 'Right away', ja: 'すぐに眠れた' },
-  '15-30': { range: [15, 30], en: '15–30 min', ja: '15～30分くらい' },
-  '30-60': { range: [30, 60], en: '30–60 min', ja: '30分～1時間くらい' },
-  '60+': { range: [60, null], en: 'Over an hour', ja: '1時間以上' },
+  immediate: { range: [0, 15], en: 'Under 15 min', ja: '15分未満' },
+  '15-30': { range: [15, 30], en: '15 to under 30 min', ja: '15〜30分未満' },
+  '30-60': { range: [30, 60], en: '30 min to under 1 hour', ja: '30分〜1時間未満' },
+  '60-120': { range: [60, 120], en: '1 to under 2 hours', ja: '1〜2時間未満' },
+  '120-180': { range: [120, 180], en: '2 to under 3 hours', ja: '2〜3時間未満' },
+  '180+': { range: [180, null], en: '3 hours or more', ja: '3時間以上' },
   unknown: { range: null, en: 'Not sure', ja: 'よく分からない' },
+  '60+': { range: [60, null], en: 'Over an hour', ja: '1時間以上', legacy: true },
 };
+
+/** The choices offered now, in order ('60+' only shows when an earlier record already has it). */
+export const latencyChoices = (current = null) =>
+  Object.entries(LATENCY).filter(([k, v]) => !v.legacy || k === current);
 
 export const MAX_SPAN_MIN = 20 * 60;
 
