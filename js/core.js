@@ -119,7 +119,9 @@ export function countdownItems(settings, todayJst) {
     const s = examStatus({ start: r.date, end: r.date }, todayJst);
     if (s.state === 'upcoming' || s.state === 'today') out.push({ kind: 'results', item: r, status: s });
   }
-  return out;
+  // Results posted in its place by date too (it used to come last, below later trips and birthdays).
+  const day = (x) => (x.kind === 'results' ? x.item.date : x.item.start);
+  return out.sort((a, b) => (day(a) < day(b) ? -1 : day(a) > day(b) ? 1 : 0));
 }
 
 /* ------------------------------------------------------------------ modes */
