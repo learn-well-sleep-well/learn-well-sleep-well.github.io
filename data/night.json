@@ -1,0 +1,112 @@
+{
+  "version": 3,
+  "startDate": "2026-12-25",
+  "notes": "Night Mode words (2026-12-23): ten, one each night in turn, starting on the evening of startDate and repeating, so they continue after the daily calendar ends. kind: quote (a real person's words), title (a paper title), finding (our own summary of research findings), app (written for this app). Sources are shown briefly at night, with links only in About. NIH News in Health is a US government publication (“Our material is not copyrighted”); the app’s sentences are our own summaries.",
+  "messages": [
+    {
+      "id": "franklin-early",
+      "kind": "quote",
+      "ja": "早寝早起きは、人を健康にし、豊かにし、賢くする。",
+      "text": "Early to bed, and early to rise, makes a man healthy, wealthy, and wise.",
+      "cite": "Benjamin Franklin, The Way to Wealth",
+      "citeJa": "ベンジャミン・フランクリン『富に至る道』",
+      "source": "The Way to Wealth (1758), the speech of “Father Abraham” quoting Poor Richard; checked in the London edition of 1810 (W. and T. Darton).",
+      "sourceUrl": "https://www.gutenberg.org/files/43855/43855-h/43855-h.htm",
+      "note": "In the source it is part of a longer sentence (“Drive thy business, let not that drive thee; and early to bed, …”); the first letter is capitalised here.",
+      "noteJa": "原典では長い文の一部（「仕事を追い立てよ、仕事に追い立てられるな。そして早寝早起きは…」）。ここでは文頭を大文字にしている。"
+    },
+    {
+      "id": "sleep-inspires-insight",
+      "kind": "title",
+      "ja": "睡眠は洞察を生む。",
+      "text": "Sleep inspires insight.",
+      "cite": "Title of a paper in Nature (2004)",
+      "citeJa": "Nature 誌の論文タイトル（2004年）",
+      "source": "U. Wagner, S. Gais, H. Haider, R. Verleger, J. Born, “Sleep inspires insight”, Nature 427, 352–355 (2004).",
+      "sourceUrl": "https://www.nature.com/articles/nature02223"
+    },
+    {
+      "id": "nhlbi-learning",
+      "kind": "finding",
+      "ja": "十分な睡眠は、学習能力と問題解決能力を向上させる。",
+      "text": "A good night’s sleep improves learning and problem-solving skills.",
+      "cite": "Summary of research · NHLBI (NIH)",
+      "citeJa": "研究の知見の要約 · 米国立心肺血液研究所（NIH）",
+      "source": "National Heart, Lung, and Blood Institute, “How Sleep Affects Your Health” (last updated 15 June 2022): “Studies show that a good night's sleep improves learning and problem-solving skills.”",
+      "sourceUrl": "https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects"
+    },
+    {
+      "id": "seneca-rest",
+      "kind": "quote",
+      "ja": "精神には休息を与えなければならない。休息した精神は、より優れ、より力強くなって立ち上がる。",
+      "text": "Men's minds ought to have relaxation: they rise up better and more vigorous after rest.",
+      "cite": "Seneca, On Peace of Mind, 17",
+      "citeJa": "セネカ『心の平静について』第17章",
+      "source": "De Tranquillitate Animi, ch. 17. English: translated by Aubrey Stewart, Minor Dialogs (Bohn’s Classical Library, 1900).",
+      "sourceUrl": "https://en.wikisource.org/wiki/Of_Peace_of_Mind",
+      "translation": "Aubrey Stewart (1900)."
+    },
+    {
+      "id": "phaedrus-mind",
+      "kind": "quote",
+      "ja": "精神にも時には休息を与えるべきである。そうすれば、再びよりよく考えることができる。",
+      "text": "Thus ought recreation sometimes to be given to the mind, that it may return to you better fitted for thought.",
+      "cite": "Phaedrus, Fables, III.14",
+      "citeJa": "パエドルス『寓話集』第3巻第14話",
+      "source": "Fables, Book III, Fable 14, “Esop at play”. English: translated by Henry Thomas Riley (London: George Bell & Sons, 1887).",
+      "sourceUrl": "https://www.gutenberg.org/files/25512/25512-h/25512-h.htm",
+      "translation": "Henry Thomas Riley (1887)."
+    },
+    {
+      "id": "nih-consolidate",
+      "kind": "finding",
+      "ja": "今日学んだことは、眠っている間にも記憶に定着していく。",
+      "text": "What you learn today keeps settling into memory while you sleep.",
+      "cite": "Summary of research · NIH",
+      "citeJa": "研究の知見の要約 · 米国立衛生研究所（NIH）",
+      "source": "NIH News in Health, “Sleep On It” (April 2013): “sleeping helps strengthen memories you’ve formed throughout the day.” Also NHLBI, “How Sleep Affects Your Health”: “It’s forming new pathways to help you learn and remember information.”",
+      "sourceUrl": "https://newsinhealth.nih.gov/2013/04/sleep-it",
+      "verification": "Checked against the article text (Internet Archive copy, 2023, because the NIH site refused automated access)."
+    },
+    {
+      "id": "nih-prepare",
+      "kind": "finding",
+      "ja": "今夜の睡眠は、明日の学びに向けて脳を準備する。",
+      "text": "Tonight’s sleep gets your brain ready for tomorrow’s learning.",
+      "cite": "Summary of research · NIH",
+      "citeJa": "研究の知見の要約 · 米国立衛生研究所（NIH）",
+      "source": "NIH News in Health, “Sleep On It” (April 2013): “sleep before learning helps prepare your brain for initial formation of memories” (Dr. Matthew Walker). Also NHLBI, “How Sleep Affects Your Health”: “While you’re sleeping, your brain is getting ready for the next day.”",
+      "sourceUrl": "https://newsinhealth.nih.gov/2013/04/sleep-it",
+      "verification": "Checked against the article text (Internet Archive copy, 2023, because the NIH site refused automated access)."
+    },
+    {
+      "id": "nih-connect",
+      "kind": "finding",
+      "ja": "睡眠は、新しい知識と、すでに持っている知識を結びつける助けとなる。",
+      "text": "Sleep helps you connect new knowledge with what you already know.",
+      "cite": "Summary of research · NIH",
+      "citeJa": "研究の知見の要約 · 米国立衛生研究所（NIH）",
+      "source": "NIH News in Health, “Sleep On It” (April 2013): “It also helps to link new memories to earlier ones.”",
+      "sourceUrl": "https://newsinhealth.nih.gov/2013/04/sleep-it",
+      "verification": "Checked against the article text (Internet Archive copy, 2023, because the NIH site refused automated access)."
+    },
+    {
+      "id": "ellenbogen-interference",
+      "kind": "finding",
+      "ja": "睡眠は、新しく覚えたことを、その後に入ってくる情報の干渉から守る助けとなる。",
+      "text": "Sleep helps protect what you have just learned from interference by what comes after.",
+      "cite": "Summary of research · Current Biology (2006)",
+      "citeJa": "研究の知見の要約 · Current Biology 誌（2006年）",
+      "source": "J. M. Ellenbogen, J. C. Hulbert, R. Stickgold, D. F. Dinges, S. L. Thompson-Schill, “Interfering with theories of sleep and memory: sleep, declarative memory, and associative interference”, Current Biology 16(13), 1290–1294 (2006): “sleep protects declarative memories from subsequent associative interference”.",
+      "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/16824917/"
+    },
+    {
+      "id": "app-rest",
+      "kind": "app",
+      "ja": "いつ休むべきかを知ることも、自己規律の一部だ。",
+      "text": "Knowing when to rest is part of self-discipline.",
+      "cite": "Words of this app",
+      "citeJa": "このアプリの言葉"
+    }
+  ]
+}

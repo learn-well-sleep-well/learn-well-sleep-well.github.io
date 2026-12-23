@@ -1,0 +1,229 @@
+// よく学び、よく眠れ。(Learn Well, Sleep Well.) — everything is kept in this browser's localStorage. Nothing is sent anywhere.
+import { isYmd, hmToMin, validateRecord, ymdLocal } from './core.js';
+
+// Storage keys and the export id keep the app's first name (sapere), so records and backups made before the
+// rename (2026-12-23, now “よく学び、よく眠れ。”) keep working.
+/** Deep copy of plain JSON data (structuredClone needs iOS 15.4+). */
+const clone = (x) => JSON.parse(JSON.stringify(x));
+
+const KEY = {
+  settings: 'sapere.settings.v1',
+  records: 'sapere.sleep.v1',
+  pending: 'sapere.pending.v1',
+  favorites: 'sapere.favorites.v1',
+};
+
+/*
+ * Exams for the countdown. The published files carry only general names (no school, no person):
+ * the names can be changed in Settings, and are kept on this device only.
+ * National and public universities hold the first-stage individual exams from 25 February 2027.
+ */
+export const DEFAULT_EXAMS = [
+  {
+    id: 'kyotsu',
+    en: 'Common Test for University Admissions',
+    ja: '大学入学共通テスト',
+    start: '2027-01-16',
+    end: '2027-01-17',
+    show: true,
+  },
+  {
+    id: 'second',
+    en: 'University entrance exam (first stage)',
+    ja: '個別学力検査（前期日程）',
+    start: '2027-02-25',
+    end: '2027-02-26',
+    show: true,
+  },
+];
+
+/* Results announcement. Off unless turned on in Settings: the app never asks for the result. */
+export const DEFAULT_RESULTS = {
+  en: 'Results posted',
+  ja: '合格発表',
+  date: '2027-03-10',
+  show: false,
+};
+
+export const DEFAULT_SETTINGS = {
+  bedtime: '23:00',
+  wakeTime: '06:30',
+  restStart: '22:00',
+  lang: 'ja', // display language: 'ja' (default) | 'en'
+  sleepGuideHours: 8,
+  countdownVisible: true,
+  exams: DEFAULT_EXAMS,
+  results: DEFAULT_RESULTS,
+};
+
+/*
+ * Where data lives. Normally localStorage. In test mode (?now= in the URL) everything
+ * goes to sessionStorage under separate keys instead, so test records can never mix
+ * with real ones, and they disappear when the tab is closed.
+ */
+let backend = () => globalThis.localStorage;
+let prefix = '';
+let testMode = false;
+export function useTestStorage() {
+  backend = () => globalThis.sessionStorage;
+  prefix = 'test:';
+  testMode = true;
+}
+export const isTestMode = () => testMode;
+
+function read(key, fallback) {
+  try {
+    const v = backend().getItem(prefix + key);
+    return v == null ? fallback : JSON.parse(v);
+  } catch {
+    return fallback;
+  }
+}
+
+function write(key, value) {
+  backend().setItem(prefix + key, JSON.stringify(value));
+}
+const remove = (key) => backend().removeItem(prefix + key);
+
+/* --------------------------------------------------------------- settings */
+
+export function cleanSettings(s) {
+  const d = DEFAULT_SETTINGS;
+  const out = { ...d };
+  if (!s || typeof s !== 'object') return clone(d);
+  for (const k of ['bedtime', 'wakeTime', 'restStart']) if (hmToMin(s[k]) != null) out[k] = s[k];
+  // 'en-ja' was the earlier name for the Japanese-friendly setting; it now means Japanese.
+  if (s.lang === 'en') out.lang = 'en';
+  else if (s.lang === 'ja' || s.lang === 'en-ja') out.lang = 'ja';
+  const g = Number(s.sleepGuideHours);
+  if (g >= 4 && g <= 12) out.sleepGuideHours = Math.round(g * 2) / 2;
+  if (typeof s.countdownVisible === 'boolean') out.countdownVisible = s.countdownVisible;
+  if (Array.isArray(s.exams)) {
+    out.exams = s.exams
+      .filter((e) => e && isYmd(e.start))
+      .map((e) => ({
+        id: String(e.id || Math.random().toString(36).slice(2)),
+        en: String(e.en || 'Exam').slice(0, 80),
+        ja: String(e.ja || '').slice(0, 80),
+        start: e.start,
+        end: isYmd(e.end) && e.end >= e.start ? e.end : e.start,
+        show: e.show !== false,
+      }));
+  } else out.exams = clone(d.exams);
+  const r = s.results && typeof s.results === 'object' ? s.results : {};
+  out.results = {
+    ...clone(d.results),
+    ...(typeof r.en === 'string' && r.en.trim() ? { en: r.en.trim().slice(0, 80) } : {}),
+    ...(typeof r.ja === 'string' && r.ja.trim() ? { ja: r.ja.trim().slice(0, 80) } : {}),
+    date: isYmd(r.date) ? r.date : d.results.date,
+    show: r.show === true,
+  };
+  return out;
+}
+
+export const loadSettings = () => cleanSettings(read(KEY.settings, null));
+export const saveSettings = (s) => write(KEY.settings, cleanSettings(s));
+
+/* ---------------------------------------------------------------- records */
+
+function cleanRecord(r) {
+  if (!r || typeof r !== 'object') return null;
+  const num = (v) => (v == null || v === '' ? null : Number(v));
+  const out = {
+    bedAt: num(r.bedAt),
+    wakeAt: num(r.wakeAt),
+    latency: r.latency ?? null,
+    onsetAt: num(r.onsetAt),
+    awakeMin: num(r.awakeMin),
+  };
+  return validateRecord(out).length ? null : out;
+}
+
+/** { 'YYYY-MM-DD' (the morning you woke up): record } */
+export function loadRecords() {
+  const raw = read(KEY.records, {});
+  const out = {};
+  for (const [date, r] of Object.entries(raw || {})) {
+    const c = isYmd(date) && cleanRecord(r);
+    if (c) out[date] = c;
+  }
+  return out;
+}
+
+export const saveRecords = (records) => write(KEY.records, records);
+
+/** Save a record under the date of its wake time; returns that date. */
+export function putRecord(records, record, previousDate) {
+  const date = ymdLocal(record.wakeAt);
+  if (previousDate && previousDate !== date) delete records[previousDate];
+  records[date] = record;
+  saveRecords(records);
+  return date;
+}
+
+export function deleteRecord(records, date) {
+  delete records[date];
+  saveRecords(records);
+}
+
+/* ------------------------------------------------------ pending good night */
+
+export const loadPending = () => {
+  const p = read(KEY.pending, null);
+  return p && Number.isFinite(p.bedAt) ? p : null;
+};
+export const savePending = (p) => (p ? write(KEY.pending, p) : remove(KEY.pending));
+
+/* -------------------------------------------------------------- favorites */
+
+export const loadFavorites = () => {
+  const f = read(KEY.favorites, []);
+  return Array.isArray(f) ? f.filter((x) => typeof x === 'string') : [];
+};
+export const saveFavorites = (f) => write(KEY.favorites, [...new Set(f)]);
+
+/* ---------------------------------------------------------- export/import */
+
+export function exportAll() {
+  return {
+    app: 'sapere-aude',
+    format: 1,
+    testData: testMode,
+    exportedAt: new Date().toISOString(),
+    settings: loadSettings(),
+    records: loadRecords(),
+    pending: loadPending(),
+    favorites: loadFavorites(),
+  };
+}
+
+/**
+ * Merge an exported file into this device. Records from the file replace records
+ * for the same morning; other records stay. Returns counts, or throws on a bad file.
+ */
+export function importAll(data) {
+  if (!data || data.app !== 'sapere-aude' || data.format !== 1) throw new Error('not-sapere-file');
+  if (data.testData && !testMode) throw new Error('test-file'); // never let test data into real records
+  const records = loadRecords();
+  let added = 0, skipped = 0;
+  for (const [date, r] of Object.entries(data.records || {})) {
+    const c = isYmd(date) && cleanRecord(r);
+    if (c && ymdLocal(c.wakeAt) === date) {
+      records[date] = c;
+      added++;
+    } else skipped++;
+  }
+  saveRecords(records);
+  if (data.settings) saveSettings(data.settings);
+  if (Array.isArray(data.favorites)) saveFavorites([...loadFavorites(), ...data.favorites]);
+  return { added, skipped };
+}
+
+export function deleteAllRecords() {
+  remove(KEY.records);
+  remove(KEY.pending);
+}
+
+export function deleteEverything() {
+  for (const k of Object.values(KEY)) remove(k);
+}

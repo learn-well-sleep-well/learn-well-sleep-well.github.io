@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>よく学び、よく眠れ。</title>
+  <meta name="description" content="よく学び、よく眠れ。Learn Well, Sleep Well.">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="よく学び、よく眠れ">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="lang-ja">
+  <div class="shell">
+    <div class="brand"><a href="#today" id="brand-name" lang="ja">よく学び、よく眠れ。</a><a class="gear" href="#settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a></div>
+    <main id="main"><p class="loading" lang="ja">よく学び、よく眠れ。</p></main>
+  </div>
+  <nav id="tabs" aria-label="Sections">
+    <a href="#today" data-view="today">Today</a>
+    <a href="#sleep" data-view="sleep">Sleep</a>
+    <a href="#quotes" data-view="quotes">Quotes</a>
+    <a href="#settings" data-view="settings">Settings</a>
+  </nav>
+  <dialog id="editor"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
