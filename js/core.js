@@ -103,11 +103,14 @@ export function countdownItems(settings, todayJst) {
   const isExam = (e) => e.type !== 'day';
   const endOf = (e) => (isYmd(e.end) && e.end >= e.start ? e.end : e.start);
   const comingExams = items.filter((e, i) => isExam(e) && live(st[i]));
+  // While an exam is coming, plans dated after it (results, trips, birthdays) wait until it is over (2026-12-23).
+  const nextExamEnd = comingExams.length ? endOf(comingExams[0]) : null;
+  const waits = (date) => nextExamEnd !== null && date > nextExamEnd;
   items.forEach((e, i) => {
     const s = st[i];
     if (s.state === 'invalid') return;
     if (!isExam(e)) {
-      if (live(s)) out.push({ kind: 'day', item: e, status: s });
+      if (live(s) && !waits(e.start)) out.push({ kind: 'day', item: e, status: s });
       return;
     }
     if (live(s) || (s.state === 'done' && comingExams.some((c) => diffDays(endOf(e), c.start) <= 60))) {
@@ -117,7 +120,7 @@ export function countdownItems(settings, todayJst) {
   const r = settings.results;
   if (r && r.show && isYmd(r.date)) {
     const s = examStatus({ start: r.date, end: r.date }, todayJst);
-    if (s.state === 'upcoming' || s.state === 'today') out.push({ kind: 'results', item: r, status: s });
+    if ((s.state === 'upcoming' || s.state === 'today') && !waits(r.date)) out.push({ kind: 'results', item: r, status: s });
   }
   // Results posted in its place by date too (it used to come last, below later trips and birthdays).
   const day = (x) => (x.kind === 'results' ? x.item.date : x.item.start);
