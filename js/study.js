@@ -49,5 +49,12 @@ export function todaysActs(saved, ymd) {
   return ACTS.filter((a) => saved.acts.includes(a));
 }
 
+/** Today's taps without one tapped by mistake; the next remaining tap becomes the day's first. */
+export function undoAct(saved, ymd, act) {
+  const acts = todaysActs(saved, ymd).filter((a) => a !== act);
+  const order = (acts.length && Array.isArray(saved.order) ? saved.order : []).filter((a) => acts.includes(a));
+  return { acts, order: order.length === acts.length ? order : acts, gold: act !== 'go' && acts.includes('go') && saved.gold === true };
+}
+
 /** 'gold' for leaving by the goal: only one line of text differs. The celebration itself is the same, before or after the goal. */
 export const cheerKind = (day, act) => (act === 'go' && day.beforeTarget ? 'gold' : 'star');

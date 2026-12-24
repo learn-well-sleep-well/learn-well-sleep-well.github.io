@@ -513,7 +513,7 @@ function studyCard() {
   R.preload(R.pickScenes(C.dayNumber(d.ymd), acts.length));
   const did = (a) => acts.includes(a);
   const btn = (a, main) => `<button class="${main ? 'btn-gold' : 'btn-quiet'}" data-action="cheer" data-act="${a}">${L(...ACT_LABEL[a])}</button>`;
-  const done = acts.map((a) => `<button class="st-done" data-action="cheer" data-act="${a}" aria-label="${T(`${ACT_DONE[a][0]} See the celebration again`, `${ACT_DONE[a][1]}お祝いをもう一度見る`)}">${starIcon}${L(...ACT_DONE[a])}</button>`).join('');
+  const done = acts.map((a) => `<div class="st-row"><button class="st-done" data-action="cheer" data-act="${a}" aria-label="${T(`${ACT_DONE[a][0]} See the celebration again`, `${ACT_DONE[a][1]}お祝いをもう一度見る`)}">${starIcon}${L(...ACT_DONE[a])}</button><button class="st-undo" data-action="undo-act" data-act="${a}" aria-label="${T(`Undo: ${ACT_DONE[a][0]}`, `取り消す：${ACT_DONE[a][1]}`)}">${L('Undo', '取り消す')}</button></div>`).join('');
 
   let room = '';
   if (d.room === 'closed') room = `<p class="st-line">${L('The study room is closed today. Start whenever you like.', '今日は自習室はお休み。始めたいときに、始めよう。')}</p>`;
@@ -1486,6 +1486,13 @@ document.addEventListener('click', (ev) => {
       }
       return;
     case 'cheer': return cheer(el.dataset.act);
+    case 'undo-act': {
+      const ymd = C.ymdJST(now());
+      const u = St.undoAct(S.loadStudy(), ymd, el.dataset.act);
+      S.saveStudy(ymd, u.acts, u.order, u.gold);
+      render();
+      return toast(L('Undone.', '取り消しました。'));
+    }
     case 'skip-cheer': return playing?.skip();
     case 'close-cheer': return $('#cheer').close();
     case 'close-dialog': return $('#editor').close();

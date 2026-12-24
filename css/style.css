@@ -605,10 +605,12 @@ body.lang-ja .mine-list blockquote { font-family: var(--serif-ja); line-height: 
 .study .st-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
 .study .st-btns .btn-quiet { width: 100%; }
 .study .quiet { margin: 8px 0 0; }
-.study .st-done { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 4px 0; background: none; border: 0; cursor: pointer; text-align: left; font: 400 17px/1.4 var(--serif); color: var(--ink); }
+.study .st-done { display: flex; align-items: center; gap: 10px; flex: 1; min-height: 44px; padding: 4px 0; background: none; border: 0; cursor: pointer; text-align: left; font: 400 17px/1.4 var(--serif); color: var(--ink); }
+.study .st-row { display: flex; align-items: center; gap: 12px; }
+.study .st-undo { flex: none; min-width: 44px; min-height: 44px; padding: 4px 0; background: none; border: 0; color: var(--ink-3); font-size: 13px; cursor: pointer; }
 .study .st-star { color: var(--gold); flex: none; }
 .study.has-done { padding-top: 18px; padding-bottom: 16px; }
-.study .st-done + .st-times, .study .st-done + .st-line { margin-top: 8px; }
+.study .st-row + .st-times, .study .st-row + .st-line { margin-top: 8px; }
 
 #cheer {
   position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; border: 0; border-radius: 0; overflow-y: auto;
