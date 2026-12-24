@@ -671,7 +671,7 @@ function sleepCard(mode) {
   const evening = mode === 'day' && !pending && nowMin >= 18 * 60;
   const eveningRow = evening ? `<div class="evening"><button class="btn-quiet" data-action="good-night">${L('Good night', 'おやすみ')}</button>
       <span class="quiet">${L('Going to bed early?', '早めに寝るときに')}</span></div>` : '';
-  if (rec && !pending) return sleepHero(t, { after: eveningRow, showDate: false, link: toSleepTab() });
+  if (rec && !pending) return sleepHero(t, { after: eveningRow, link: toSleepTab() });
   let body = '';
   if (pending || mode === 'morning') {
     body = `<button class="btn-primary" data-action="good-morning">${L('Good morning', 'おはよう')}</button>
@@ -716,7 +716,7 @@ const guideWords = (g) => (isJa() ? `${g}時間` : `${g} hours`);
  * Estimated sleep is the main figure; the guide, a bar, and bedtime / wake-up / time in bed come after.
  * No scores, no red, no streaks; sleeping longer than the guide is not rated higher.
  */
-function sleepHero(date, { after = '', showDate = true, link = '' } = {}) {
+function sleepHero(date, { after = '', link = '' } = {}) {
   const r = state.records[date];
   const s = C.sleepSummary(r);
   const g = state.settings.sleepGuideHours;
@@ -738,7 +738,7 @@ function sleepHero(date, { after = '', showDate = true, link = '' } = {}) {
     msg = `<p class="sh-msg muted">${L('Choose how long it took you to fall asleep, and your estimated sleep will appear here.', '眠りにつくまでの時間を選ぶと、ここに推定睡眠時間が出ます。')}</p>`;
   }
   return `<section class="card sleep-hero state-${st.state}" aria-label="${T('Last night’s sleep', '昨夜の睡眠')}">
-    <p class="eyebrow">${L('Last night', '昨夜の睡眠')}${showDate ? `<span class="num">${L(`morning of ${longDate(date).en}`, `${longDate(date).ja}の朝`)}</span>` : ''}${link}</p>
+    <p class="eyebrow">${L('Last night', '昨夜の睡眠')}${link}</p>
     <p class="sh-label">${L('Estimated sleep', '推定睡眠時間')}</p>
     ${st.state === 'unknown'
       ? `${msg}${askLatency ? latencyQuestion(date) : ''}<p class="sh-guide later">${L(`Guide: ${guideWords(g)}`, `目安 ${guideWords(g)}`)}</p>${sleepBar(s, g)}`
@@ -888,18 +888,9 @@ function viewSleep() {
     </section>
     ${sleepNotes(g)}`;
   }
-  const rec = state.records[t];
-  const top = rec
-    ? sleepHero(t, { after: `<div class="hero-add">${addBtn}</div>` })
-    : `<section class="card sleep-hero state-none">
-        <p class="eyebrow">${L('Last night', '昨夜の睡眠')}<span class="num">${L(longDate(t).en, longDate(t).ja)}</span></p>
-        <p class="sh-msg muted">${L('No record for last night yet.', '昨夜の記録はまだありません。')}</p>
-        ${C.clockMin(now()) < 14 * 60 && !pendingActive() ? `<button class="btn-quiet" data-action="good-morning">${L('Good morning', 'おはよう')}</button>` : ''}
-        <div class="hero-add">${addBtn}</div>
-      </section>`;
   const st = C.stats(state.records, t, days);
+  // Last night itself is on Today (with its buttons); this tab starts with the averages, so the two screens look different.
   return `${head}
-  ${top}
   ${averagesCard(t, g)}
   <section class="card">
     <div class="seg" role="tablist">
@@ -926,7 +917,7 @@ function viewSleep() {
   <section class="card">
     <h2>${L('Calendar', 'カレンダー')}</h2>
     ${calendar()}
-    <button class="btn-quiet" data-action="edit" data-date="${t}">${L('Add or fix a record', '記録を追加・修正')}</button>
+    <div class="cal-actions"><button class="btn-quiet" data-action="edit" data-date="${t}">${L('Add or fix a record', '記録を追加・修正')}</button>${addBtn}</div>
   </section>
   ${sleepNotes(g)}`;
 }

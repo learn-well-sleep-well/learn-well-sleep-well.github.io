@@ -1,6 +1,6 @@
 // よく眠り、よく学べ。(Sleep Well, Learn Well.) — offline support. Change VERSION whenever files change, so phones pick up the update.
 // The cache holds only the app's own files. Records, favorites and settings are in localStorage and are never touched here.
-const VERSION = 'learnwell-2026-12-24-11';
+const VERSION = 'learnwell-2026-12-24-12';
 const FILES = [
   './',
   'index.html',
