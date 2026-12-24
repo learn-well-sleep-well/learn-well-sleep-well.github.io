@@ -376,8 +376,8 @@ function viewToday(mode) {
   const hero = isMorning ? heroFigure(photo) : '';
   const greet = isMorning ? L('Good morning', 'おはようございます') : L(d.en, d.ja);
   const parts = isMorning
-    ? [sleepCard('morning'), studyCard(), quoteCard(t, true, photo), countdownCard()]
-    : [studyCard(), quoteCard(t, true), countdownCard(), sleepCard('day'), favoritesPreview()];
+    ? [sleepCard('morning'), studyCard(), quoteCard(t), countdownCard(), pictureCard(t, photo)]
+    : [studyCard(), quoteCard(t), countdownCard(), sleepCard('day'), favoritesPreview(), pictureCard(t)];
   return `${hero}<header class="page-head ${isMorning ? 'on-hero' : ''}">
       <p class="eyebrow">${isMorning ? L(d.en, d.ja) : (mode === 'day' ? L('Today', '今日') : '')}</p>
       <h1>${greet}</h1>
@@ -397,15 +397,20 @@ function heroFigure(key) {
 }
 
 /* ---- quote */
-function quoteCard(ymd, withPlate, avoid = null) {
+function quoteCard(ymd) {
   const { entry: e } = entryFor(ymd);
   const pos = C.calendarPosition(ymd, state.quotes.startDate, state.quotes.entries);
   const label = pos.day ? (isJa() ? `${pos.day}日目` : `No. ${pos.day}`) : pos.ended ? L('From the collection', 'これまでの名言から') : '';
   const last = pos.day === state.quotes.entries.length
     ? `<p class="last-day-note">${L('This is the last daily page. Every quote, your favorites and your sleep records stay in the app.', '日めくりはここまでです。名言・お気に入り・睡眠記録は、これからもこのアプリで見られます。')}</p>`
     : '';
-  // On the morning screen, skip the card's picture if it is the same as the photograph at the top.
-  return renderQuote(e, { withPlate: withPlate && e.plate !== avoid, label, after: last });
+  return renderQuote(e, { withPlate: false, label, after: last });
+}
+
+/** The picture of the day, at the very bottom. On the morning screen, skipped if it is the same as the photograph at the top. */
+function pictureCard(ymd, avoid = null) {
+  const { entry: e } = entryFor(ymd);
+  return e.plate && PLATES[e.plate] && e.plate !== avoid ? plateCard(e.plate, L('Picture of the day', '今日の一枚')) : '';
 }
 
 /**
@@ -452,7 +457,7 @@ function aboutName(e) {
 /** First line of a quote for lists: the main text in the current language. */
 const listText = (e) => (isJa() ? e.ja : e.text);
 
-function renderQuote(e, { withPlate, label: numLabel, after = '', plateLabel = L('Picture of the day', '今日の一枚') }) {
+function renderQuote(e, { withPlate, label: numLabel, after = '', plateLabel = '' }) {
   const label = e.type === 'original'
     ? L('A note from this app', 'このアプリからのひとこと')
     : `<span class="field">${esc(fieldName(e.field || ''))}</span>`;
