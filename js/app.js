@@ -660,6 +660,9 @@ function dateRange(a, b) {
 }
 
 /* ---- sleep card on Today */
+/** Today only: a small link to the Sleep tab. Not the whole card, which is full of buttons that are easy to miss when sleepy. */
+const toSleepTab = () => `<a class="see-all" href="#sleep">${L('See records', '記録を見る')} <span aria-hidden="true">›</span></a>`;
+
 function sleepCard(mode) {
   const t = today();
   const rec = state.records[t];
@@ -668,7 +671,7 @@ function sleepCard(mode) {
   const evening = mode === 'day' && !pending && nowMin >= 18 * 60;
   const eveningRow = evening ? `<div class="evening"><button class="btn-quiet" data-action="good-night">${L('Good night', 'おやすみ')}</button>
       <span class="quiet">${L('Going to bed early?', '早めに寝るときに')}</span></div>` : '';
-  if (rec && !pending) return sleepHero(t, { after: eveningRow, showDate: false });
+  if (rec && !pending) return sleepHero(t, { after: eveningRow, showDate: false, link: toSleepTab() });
   let body = '';
   if (pending || mode === 'morning') {
     body = `<button class="btn-primary" data-action="good-morning">${L('Good morning', 'おはよう')}</button>
@@ -681,7 +684,7 @@ function sleepCard(mode) {
       <button class="link" data-action="edit" data-date="${t}">${L('Add it', '記録を追加')}</button>`;
   }
   return `<section class="card sleep-card">
-    <p class="eyebrow">${L('Sleep', '睡眠')}</p>
+    <p class="eyebrow">${L('Sleep', '睡眠')}${toSleepTab()}</p>
     ${body}
     ${eveningRow}
   </section>`;
@@ -713,7 +716,7 @@ const guideWords = (g) => (isJa() ? `${g}時間` : `${g} hours`);
  * Estimated sleep is the main figure; the guide, a bar, and bedtime / wake-up / time in bed come after.
  * No scores, no red, no streaks; sleeping longer than the guide is not rated higher.
  */
-function sleepHero(date, { after = '', showDate = true } = {}) {
+function sleepHero(date, { after = '', showDate = true, link = '' } = {}) {
   const r = state.records[date];
   const s = C.sleepSummary(r);
   const g = state.settings.sleepGuideHours;
@@ -735,7 +738,7 @@ function sleepHero(date, { after = '', showDate = true } = {}) {
     msg = `<p class="sh-msg muted">${L('Choose how long it took you to fall asleep, and your estimated sleep will appear here.', '眠りにつくまでの時間を選ぶと、ここに推定睡眠時間が出ます。')}</p>`;
   }
   return `<section class="card sleep-hero state-${st.state}" aria-label="${T('Last night’s sleep', '昨夜の睡眠')}">
-    <p class="eyebrow">${L('Last night', '昨夜の睡眠')}${showDate ? `<span class="num">${L(`morning of ${longDate(date).en}`, `${longDate(date).ja}の朝`)}</span>` : ''}</p>
+    <p class="eyebrow">${L('Last night', '昨夜の睡眠')}${showDate ? `<span class="num">${L(`morning of ${longDate(date).en}`, `${longDate(date).ja}の朝`)}</span>` : ''}${link}</p>
     <p class="sh-label">${L('Estimated sleep', '推定睡眠時間')}</p>
     ${st.state === 'unknown'
       ? `${msg}${askLatency ? latencyQuestion(date) : ''}<p class="sh-guide later">${L(`Guide: ${guideWords(g)}`, `目安 ${guideWords(g)}`)}</p>${sleepBar(s, g)}`
