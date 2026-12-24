@@ -13,6 +13,7 @@ const KEY = {
   favorites: 'sapere.favorites.v1',
   mine: 'sapere.mine.v1', // quotes added on this device (2026-12-23)
   study: 'sapere.study.v1', // today's study taps only (2026-12-24)
+  welcome: 'sapere.welcome.v1', // the one-time “It's installed!” card was used or closed (2026-12-24)
 };
 
 /*
@@ -312,6 +313,10 @@ export function importAll(data) {
   }
   return { added, skipped };
 }
+
+/* The one-time card after adding the app to the home screen. Not part of backups: it belongs to this device. */
+export const welcomeDone = () => read(KEY.welcome, false) === true;
+export const finishWelcome = () => write(KEY.welcome, true);
 
 export function deleteAllRecords() {
   remove(KEY.records);
