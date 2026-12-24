@@ -290,7 +290,7 @@ function testBanner() {
 
 function renderKey() {
   const d = St.studyDay(state.study, now());
-  return [state.view, currentMode(), today(), C.ymdJST(now()), pendingActive(), d && d.beforeTarget, d && d.canGo].join('|');
+  return [state.view, currentMode(), today(), C.ymdJST(now()), pendingActive(), d && d.beforeTarget].join('|');
 }
 
 /* ------------------------------------------------------------------ night */
@@ -543,12 +543,12 @@ function studyCard() {
   const done = acts.map((a) => `<div class="st-row"><button class="st-done" data-action="cheer" data-act="${a}" aria-label="${T(`${ACT_DONE[a][0]} See the celebration again`, `${ACT_DONE[a][1]}お祝いをもう一度見る`)}">${starIcon}${L(...ACT_DONE[a])}</button><button class="st-undo" data-action="undo-act" data-act="${a}" aria-label="${T(`Undo: ${ACT_DONE[a][0]}`, `取り消す：${ACT_DONE[a][1]}`)}">${L('Undo', '取り消す')}</button></div>`).join('');
 
   let room = '';
-  if (d.room === 'closed') room = `<p class="st-line">${L('The study room is closed today. Start whenever you like.', '今日は自習室はお休み。始めたいときに、始めよう。')}</p>`;
-  else if (d.room === 'unknown') room = `<p class="st-line">${L('Study room: today’s hours are not confirmed yet.', '自習室：今日の開室時間は未確認です。')}</p>`;
+  if (d.room === 'closed') room = `<p class="st-line">${L('The Sundai study room is closed today. Start whenever you like.', '今日は駿台の自習室はお休み。始めたいときに、始めよう。')}</p>`;
+  else if (d.room === 'unknown') room = `<p class="st-line">${L('Sundai study room: today’s hours are not confirmed yet.', '駿台の自習室：今日の開室時間は未確認です。')}</p>`;
   else {
-    room = `<dl class="st-times"><div><dt>${L('Study room', '自習室')}</dt><dd>${d.open}–${d.close}</dd></div>
+    room = `<dl class="st-times"><div><dt>${L('Sundai study room', '駿台の自習室')}</dt><dd>${d.open}–${d.close}</dd></div>
       ${d.target ? `<div><dt>${L('Goal for leaving home', '出発の目標')}</dt><dd>${d.target}</dd></div>` : ''}</dl>`;
-    if (d.canGo && !did('go')) {
+    if (!did('go')) {
       if (d.school) room += `<p class="quiet">${L('School comes first. Go when it suits you.', '学校の予定が優先。行けるときに行けば大丈夫。')}</p>`;
       else if (!d.beforeTarget) room += `<p class="quiet">${L('Whenever you set out, it counts.', 'いつ出発しても、それが今日の一歩。')}</p>`;
     }
@@ -558,7 +558,8 @@ function studyCard() {
       <p class="st-cmeta">${c.start}–${c.end} · ${L(`${esc(c.teacher)} · class ${c.no} of ${c.of}`, `${esc(c.teacher)}先生 · 第${c.no}回（全${c.of}回）`)}</p>
     </div>`).join('');
   // The first button still to be tapped is the gold one.
-  const open = [d.canGo && 'go', d.courses.length && 'course', 'study'].filter((a) => a && !did(a));
+  // “Off to the Study Room!” is there every day, whatever Sundai's hours: there is another study room too.
+  const open = ['go', d.courses.length && 'course', 'study'].filter((a) => a && !did(a));
   // After setting out or joining a class, “Start studying” (for a day at home) is no longer needed.
   const buttons = open.filter((a) => a !== 'study' || !(did('go') || did('course')));
   const row = buttons.map((a, i) => btn(a, i === 0 && !acts.length)).join('');

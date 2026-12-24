@@ -20,7 +20,6 @@ export function isSchoolDay(data, ymd) {
  * (outside the period, or on the days of the Common Test).
  *   room: 'open' (open/close known) | 'closed' | 'unknown' (no hours registered: never guessed)
  *   target: 'HH:MM' to leave by, or null
- *   canGo: whether “Off to the Study Room!” is offered
  */
 export function studyDay(data, ms) {
   if (!data) return null;
@@ -37,7 +36,6 @@ export function studyDay(data, ms) {
   return {
     ymd, room, open, close, school, target, courses,
     beforeTarget: target != null && now <= hmToMin(target),
-    canGo: room === 'unknown' || (room === 'open' && now < hmToMin(close)),
   };
 }
 
