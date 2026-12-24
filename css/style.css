@@ -589,3 +589,85 @@ body.lang-ja .mine-list blockquote { font-family: var(--serif-ja); line-height: 
 }
 .editor .row > input[type="text"] { width: 100%; }
 .wait-note { margin: 4px 0 0; font-size: 13px; }
+
+/* ---- Study support, 24 Dec 2026 – 24 Feb 2027: a small card on Today, gold only on its button. */
+.btn-gold {
+  display: block; width: 100%; min-height: 54px; padding: 10px 20px; border-radius: 999px; cursor: pointer;
+  background: linear-gradient(180deg, #e9cf90, #c9a96a); color: #17130a; border: 0; font: 400 20px/1.2 var(--serif); letter-spacing: 0.02em;
+}
+.study .st-times { display: flex; gap: 28px; margin: 0; }
+.study dt { font-size: 12.5px; color: var(--ink-2); }
+.study dd { margin: 2px 0 0; font: 400 21px/1.25 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.study .st-line { margin: 0; font-size: 15px; color: var(--ink-2); }
+.study .st-course { margin-top: 14px; padding: 2px 0 2px 12px; border-left: 2px solid var(--gold); }
+.study .st-cname { margin: 0; font: 400 17px/1.4 var(--serif); }
+.study .st-cmeta { margin: 2px 0 0; font-size: 13.5px; color: var(--ink-2); }
+.study .st-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.study .st-btns .btn-quiet { width: 100%; }
+.study .quiet { margin: 8px 0 0; }
+.study .st-done { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 4px 0; background: none; border: 0; cursor: pointer; text-align: left; font: 400 17px/1.4 var(--serif); color: var(--ink); }
+.study .st-star { color: var(--gold); flex: none; }
+.study.has-done { padding-top: 18px; padding-bottom: 16px; }
+.study .st-done + .st-times, .study .st-done + .st-line { margin-top: 8px; }
+
+#cheer {
+  position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; border: 0; border-radius: 0; overflow-y: auto;
+  background: #05080f;
+}
+/* Two photographs, one after the other, with a slow zoom towards the rocket; then the words over the darkened landing. */
+#cheer:focus { outline: none; }
+#cheer .ch-stage { position: fixed; inset: 0; overflow: hidden; }
+#cheer .ch-shot { position: absolute; inset: 0; margin: 0; overflow: hidden; opacity: 0; transition: opacity 0.9s ease; }
+#cheer .rk { width: 100%; height: 100%; max-width: none; object-fit: cover; }
+#cheer .p-falcon-heavy .rk { object-position: 66% 50%; transform-origin: 60% 40%; }
+#cheer .p-dscovr .rk { object-position: 50% 50%; transform-origin: 50% 45%; }
+#cheer .p-crs11 .rk { object-position: 64% 50%; transform-origin: 59% 28%; }
+#cheer .p-b1029 .rk { object-position: 52% 50%; transform-origin: 52% 60%; }
+#cheer .p-droneship .rk { object-position: 50% 50%; transform-origin: 50% 66%; }
+#cheer .ch-shot figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 120px 16px calc(76px + env(safe-area-inset-bottom)); text-align: center; color: #fff;
+  background: linear-gradient(0deg, rgba(5, 8, 15, 0.72), rgba(5, 8, 15, 0));
+}
+#cheer .p-droneship figcaption { bottom: auto; top: 0; padding: calc(84px + env(safe-area-inset-top)) 16px 120px; background: linear-gradient(180deg, rgba(5, 8, 15, 0.6), rgba(5, 8, 15, 0)); }
+#cheer .ch-small { display: block; font: 600 13px/1.4 var(--sans); letter-spacing: 0.2em; }
+#cheer .ch-shot strong { display: block; margin-top: 8px; font: 700 clamp(44px, 14vw, 72px)/1.05 var(--sans); letter-spacing: 0.04em; }
+#cheer .landing strong { font-size: clamp(31px, 9.4vw, 52px); }
+#cheer[data-step="launch"] .launch, #cheer[data-step="landing"] .landing, #cheer[data-step="words"] .landing { opacity: 1; }
+#cheer[data-step="launch"] .landing { opacity: 1; } /* waiting underneath, so the change never dips to black */
+#cheer .launch { z-index: 1; }
+#cheer[data-step="launch"] .launch .rk, #cheer[data-step="landing"] .launch .rk { animation: rk-in 5s cubic-bezier(0.2, 0.5, 0.4, 1) both; }
+#cheer[data-step="landing"] .landing .rk, #cheer[data-step="words"] .landing .rk { animation: rk-settle 5s cubic-bezier(0.2, 0.6, 0.3, 1) both; }
+#cheer[data-step="launch"] .launch figcaption, #cheer[data-step="landing"] .landing figcaption { animation: ch-rise 0.9s 0.25s ease-out both; }
+#cheer[data-step="launch"] .landing figcaption, #cheer[data-step="words"] figcaption, #cheer[data-step="words"] .ch-skip { visibility: hidden; }
+#cheer .ch-stage::after { content: ""; position: absolute; inset: 0; z-index: 2; background: #070c16; opacity: 0; transition: opacity 1s ease; pointer-events: none; }
+#cheer[data-step="words"] .ch-stage::after { opacity: 0.8; }
+#cheer .ch-skip { position: absolute; z-index: 3; right: 10px; top: calc(8px + env(safe-area-inset-top)); min-width: 64px; min-height: 44px; background: none; border: 0; color: rgba(255, 255, 255, 0.75); font-size: 13px; cursor: pointer; }
+#cheer .ch-credit { position: fixed; z-index: 3; right: 14px; bottom: calc(12px + env(safe-area-inset-bottom)); margin: 0; font-size: 11.5px; color: rgba(255, 255, 255, 0.72); pointer-events: none; }
+#cheer[data-step="wait"] .ch-credit { visibility: hidden; }
+#cheer .ch-body { visibility: hidden; opacity: 0; transition: opacity 1s 0.3s ease; }
+#cheer:not([data-step="words"]) { overflow: hidden; }
+#cheer[data-step="words"] .ch-body { visibility: visible; opacity: 1; }
+#cheer .ch-body {
+  position: relative; box-sizing: border-box; min-height: 100%; max-width: 480px; margin: 0 auto; text-align: center;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  padding: calc(24px + env(safe-area-inset-top)) 24px calc(44px + env(safe-area-inset-bottom));
+}
+#cheer h2 { margin: 0; }
+#cheer .ch-en { display: block; font: 600 clamp(17px, 5.2vw, 22px)/1.3 var(--sans); letter-spacing: 0.14em; color: #e9cf90; }
+#cheer .ch-ja { display: block; margin-top: 8px; font: 400 clamp(24px, 7.4vw, 30px)/1.35 var(--serif); }
+#cheer .ch-line { margin: 10px 0 0; color: var(--ink-2); font-size: 15.5px; }
+#cheer blockquote { margin: 24px 0 0; padding: 20px 0 0; border-top: 1px solid rgba(201, 169, 106, 0.35); width: 100%; }
+#cheer .ch-q { margin: 0; font: 400 21px/1.6 var(--serif); }
+#cheer .ch-q .phrase { display: inline-block; }
+#cheer .ch-orig { margin: 12px 0 0; font: italic 400 16px/1.5 var(--serif); color: var(--silver); }
+#cheer .ch-tr { margin: 4px 0 0; font: 400 15px/1.5 var(--serif); color: var(--ink-2); }
+#cheer .author { margin: 12px 0 0; }
+#cheer .ch-src { margin: 6px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-3); }
+#cheer .ch-well { margin: 20px 0 16px; font: italic 400 24px/1.2 var(--serif); color: #e9cf90; }
+#cheer .btn-gold { max-width: 300px; position: relative; z-index: 2; }
+#cheer a { position: relative; z-index: 2; display: inline-block; padding: 4px 0; }
+@keyframes ch-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes rk-in { from { transform: scale(1); } to { transform: scale(1.16); } }
+@keyframes rk-settle { from { transform: scale(1.16); } to { transform: scale(1); } }
+@media (min-aspect-ratio: 1/1) { #cheer .rk { object-fit: contain; } }
+@media (prefers-reduced-motion: reduce) { #cheer .rk, #cheer figcaption { animation: none !important; } #cheer .ch-stage::after { transition: none; } }

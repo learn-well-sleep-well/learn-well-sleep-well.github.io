@@ -12,6 +12,7 @@ const KEY = {
   pending: 'sapere.pending.v1',
   favorites: 'sapere.favorites.v1',
   mine: 'sapere.mine.v1', // quotes added on this device (2026-12-23)
+  study: 'sapere.study.v1', // today's study taps only (2026-12-24)
 };
 
 /*
@@ -214,6 +215,12 @@ export const loadPending = () => {
   return p && Number.isFinite(p.bedAt) ? p : null;
 };
 export const savePending = (p) => (p ? write(KEY.pending, p) : remove(KEY.pending));
+
+/* ---------------------------------------------------- study support (today) */
+
+/** { date, acts }: today's taps only, replaced each day. Not a record, so it is not part of backups. */
+export const loadStudy = () => read(KEY.study, null);
+export const saveStudy = (date, acts, order = acts, gold = false) => write(KEY.study, { date, acts, order, gold });
 
 /* -------------------------------------------------------------- favorites */
 

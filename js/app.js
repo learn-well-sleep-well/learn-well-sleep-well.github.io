@@ -1,6 +1,8 @@
 // よく学び、よく眠れ。(Learn Well, Sleep Well.) — user interface.
 import * as C from './core.js';
 import * as S from './store.js';
+import * as St from './study.js';
+import * as R from './cheer.js';
 import { windowChart, durationChart, wakeChart, setChartLang, esc } from './charts.js';
 
 /* ------------------------------------------------------------------ clock */
@@ -27,6 +29,7 @@ const state = {
   mine: S.loadMine(),
   quotes: null,
   night: null,
+  study: null, // study support for a limited time (data/study.json)
   view: 'today',
   chartDays: 7,
   calMonth: C.ymdLocal(now()).slice(0, 7),
@@ -286,7 +289,8 @@ function testBanner() {
 }
 
 function renderKey() {
-  return [state.view, currentMode(), today(), C.ymdJST(now()), pendingActive()].join('|');
+  const d = St.studyDay(state.study, now());
+  return [state.view, currentMode(), today(), C.ymdJST(now()), pendingActive(), d && d.beforeTarget, d && d.canGo].join('|');
 }
 
 /* ------------------------------------------------------------------ night */
@@ -372,8 +376,8 @@ function viewToday(mode) {
   const hero = isMorning ? heroFigure(photo) : '';
   const greet = isMorning ? L('Good morning', 'おはようございます') : L(d.en, d.ja);
   const parts = isMorning
-    ? [sleepCard('morning'), quoteCard(t, true, photo), countdownCard()]
-    : [quoteCard(t, true), countdownCard(), sleepCard('day'), favoritesPreview()];
+    ? [sleepCard('morning'), studyCard(), quoteCard(t, true, photo), countdownCard()]
+    : [studyCard(), quoteCard(t, true), countdownCard(), sleepCard('day'), favoritesPreview()];
   return `${hero}<header class="page-head ${isMorning ? 'on-hero' : ''}">
       <p class="eyebrow">${isMorning ? L(d.en, d.ja) : (mode === 'day' ? L('Today', '今日') : '')}</p>
       <h1>${greet}</h1>
@@ -486,6 +490,113 @@ function plateFigure(key) {
     <figcaption><strong>${esc(isJa() ? p.titleJa || p.title : p.title)}</strong>${isJa() ? `${esc(p.ja)}<span class="cap-en" lang="en">${esc(p.cap)}</span>` : esc(p.cap)}</figcaption>
   </figure>`;
 }
+
+/* ---- study support, 24 Dec 2026 – 24 Feb 2027 (data/study.json) */
+const ACT_LABEL = {
+  go: ['Off to the Study Room!', '自習室へ出発！'],
+  course: ['Joining the Class!', '講座に参加！'],
+  study: ['Start Studying!', '勉強スタート！'],
+};
+const ACT_DONE = {
+  go: ['You set out today.', '今日、自習室へ出発した。'],
+  course: ['You joined the class today.', '今日、講座に参加した。'],
+  study: ['You started studying today.', '今日、勉強を始めた。'],
+};
+const starIcon = '<svg class="st-star" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 1.5l2.3 8.2 8.2 2.3-8.2 2.3L12 22.5l-2.3-8.2L1.5 12l8.2-2.3z" fill="currentColor"/></svg>';
+
+/** One small card: today's hours, today's class if any, and buttons to tap when setting out or starting. Nothing about days without a tap. */
+function studyCard() {
+  const d = St.studyDay(state.study, now());
+  // At night the app is about sleep, even when opened “normally” from the night screen.
+  if (!d || (now() >= state.morningUntil && C.modeAt(C.clockMin(now()), state.settings) === 'night')) return '';
+  const acts = St.todaysActs(S.loadStudy(), d.ymd);
+  R.preload(R.pickScenes(C.dayNumber(d.ymd), acts.length));
+  const did = (a) => acts.includes(a);
+  const btn = (a, main) => `<button class="${main ? 'btn-gold' : 'btn-quiet'}" data-action="cheer" data-act="${a}">${L(...ACT_LABEL[a])}</button>`;
+  const done = acts.map((a) => `<button class="st-done" data-action="cheer" data-act="${a}" aria-label="${T(`${ACT_DONE[a][0]} See the celebration again`, `${ACT_DONE[a][1]}お祝いをもう一度見る`)}">${starIcon}${L(...ACT_DONE[a])}</button>`).join('');
+
+  let room = '';
+  if (d.room === 'closed') room = `<p class="st-line">${L('The study room is closed today. Start whenever you like.', '今日は自習室はお休み。始めたいときに、始めよう。')}</p>`;
+  else if (d.room === 'unknown') room = `<p class="st-line">${L('Study room: today’s hours are not confirmed yet.', '自習室：今日の開室時間は未確認です。')}</p>`;
+  else {
+    room = `<dl class="st-times"><div><dt>${L('Study room', '自習室')}</dt><dd>${d.open}–${d.close}</dd></div>
+      ${d.target ? `<div><dt>${L('Goal for leaving home', '出発の目標')}</dt><dd>${d.target}</dd></div>` : ''}</dl>`;
+    if (d.canGo && !did('go')) {
+      if (d.school) room += `<p class="quiet">${L('School comes first. Go when it suits you.', '学校の予定が優先。行けるときに行けば大丈夫。')}</p>`;
+      else if (!d.beforeTarget) room += `<p class="quiet">${L('Whenever you set out, it counts.', 'いつ出発しても、それが今日の一歩。')}</p>`;
+    }
+  }
+  const courses = d.courses.map((c) => `<div class="st-course">
+      <p class="st-cname">${esc(isJa() ? c.ja : c.en)}</p>
+      <p class="st-cmeta">${c.start}–${c.end} · ${L(`${esc(c.teacher)} · class ${c.no} of ${c.of}`, `${esc(c.teacher)}先生 · 第${c.no}回（全${c.of}回）`)}</p>
+    </div>`).join('');
+  // The first button still to be tapped is the gold one.
+  const open = [d.canGo && 'go', d.courses.length && 'course', 'study'].filter((a) => a && !did(a));
+  // After setting out or joining a class, “Start studying” (for a day at home) is no longer needed.
+  const buttons = open.filter((a) => a !== 'study' || !(did('go') || did('course')));
+  const row = buttons.map((a, i) => btn(a, i === 0 && !acts.length)).join('');
+  const home = buttons.includes('study') && buttons.length > 1 ? `<p class="quiet center">${L('Studying at home? Tap “Start Studying!”', '自宅で勉強する日は「勉強スタート！」')}</p>` : '';
+  return `<section class="card study${acts.length ? ' has-done' : ''}" aria-label="${T('Today’s step', '今日の一歩')}">
+    <p class="eyebrow">${L('Today’s step', '今日の一歩')}</p>
+    ${done}
+    ${did('go') || (acts.length && d.room === 'closed') ? '' : room}
+    ${courses}
+    ${row ? `<div class="st-btns">${row}</div>${home}` : ''}
+  </section>`;
+}
+
+let playing = null;
+/** The celebration. The day's first tap (or a look back at it) is “today's first victory”; a later one is another victory. */
+function cheer(act) {
+  const d = St.studyDay(state.study, now());
+  if (!d || !St.ACTS.includes(act)) return render();
+  const saved = S.loadStudy();
+  const before = St.todaysActs(saved, d.ymd);
+  const again = before.includes(act);
+  const golden = again ? (saved.gold === true && act === 'go') : St.cheerKind(d, act) === 'gold';
+  const order = again ? saved.order || before : [...(before.length ? saved.order || before : []), act];
+  if (!again) S.saveStudy(d.ymd, [...before, act], order, golden || (before.length > 0 && saved.gold === true));
+  render();
+  const first = order[0] === act;
+  const q = state.study.quote;
+  const line = golden ? L('You set out by your goal.', '目標の時刻までに、出発できた。') : L(...{
+    go: ['You set out. That is the victory.', '出発した。それが、もう勝利。'],
+    course: ['You chose to be there. That is the victory.', '自分の意志で、ここに来た。それが、もう勝利。'],
+    study: ['You started. That is the victory.', '自分の意志で、始めた。それが、もう勝利。'],
+  }[act]);
+  const sc = R.pickScenes(C.dayNumber(d.ymd), order.indexOf(act));
+  const title = first ? 'TODAY’S FIRST VICTORY' : 'ANOTHER VICTORY TODAY';
+  const shot = (kind, word) => `<figure class="ch-shot ${kind} p-${sc[kind].key}">
+      <img class="rk" src="${sc[kind].src}" alt="${esc(isJa() ? sc[kind].ja : sc[kind].en)}">
+      <figcaption lang="en"><span class="ch-small">${title}</span><strong>${word}</strong></figcaption>
+    </figure>`;
+  const dlg = $('#cheer');
+  dlg.innerHTML = `<div class="ch-stage" data-action="skip-cheer">
+      ${shot('landing', 'MISSION ACCOMPLISHED!')}
+      ${shot('launch', 'LIFTOFF!')}
+      <button class="ch-skip" type="button" data-action="skip-cheer">${L('Skip', 'スキップ')}</button>
+    </div>
+    <p class="ch-credit" lang="en">Photo: SpaceX</p>
+    <div class="ch-body">
+      <h2 id="cheer-title"><span class="ch-en" lang="en">${title}</span>${isJa() ? `<span class="ch-ja" lang="ja">${first ? '今日の最初の勝利！' : '今日、もう一つの勝利！'}</span>` : ''}</h2>
+      <p class="ch-line">${line}</p>
+      <blockquote>
+        ${isJa() ? `<p class="ch-q" lang="ja">${jaPhrases(q.ja)}</p>` : `<p class="ch-q" lang="en">${esc(q.text)}</p>`}
+        <p class="ch-orig" lang="${q.originalLang}">${esc(q.original)}</p>
+        ${isJa() ? `<p class="ch-tr" lang="en">${esc(q.text)}</p>` : ''}
+        <p class="author">${esc(isJa() ? q.authorJa : q.author)}</p>
+        <p class="ch-src">${L(`${esc(q.source)}. Latin original; translated for this app.`, `${esc(q.sourceJa)}<br>原文はラテン語。日本語訳・英訳はこのアプリによる`)} <a href="${esc(q.sourceUrl)}" target="_blank" rel="noopener noreferrer">${L('Read the original text', '原典を読む')}</a></p>
+      </blockquote>
+      <p class="ch-well" lang="en">Well done!</p>
+      <button class="btn-gold" data-action="close-cheer">${act === 'go' ? L('Off I go', 'さあ、行こう') : L('Let’s begin', 'さあ、始めよう')}</button>
+    </div>`;
+  if (!dlg.open) dlg.showModal();
+  dlg.focus({ preventScroll: true }); // not on “Skip”, which would draw a frame over the photograph
+  dlg.scrollTop = 0;
+  playing?.stop();
+  playing = R.playScenes(dlg);
+}
+$('#cheer').addEventListener('close', () => { playing?.stop(); $('#cheer').innerHTML = ''; });
 
 /* ---- countdown */
 function countdownCard() {
@@ -1101,6 +1212,7 @@ function viewAbout() {
     <h2>${L('Images', '画像')}</h2>
     <ul class="credits">
       ${credits.map((p) => `<li><strong>${esc(isJa() ? p.titleJa || p.title : p.title)}</strong> — ${esc(p.cap)}${isJa() ? `<span class="ja">${esc(p.ja)}</span>` : ''}</li>`).join('')}
+      ${R.ROCKET_LIST.map((r) => `<li><strong>${esc(isJa() ? r.ja : r.en)}</strong> — ${r.date}. Photo: SpaceX. CC0 1.0. <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></li>`).join('')}
     </ul>
     <p class="quiet">${L('NASA images are generally not subject to copyright in the United States; they are used here following NASA’s media usage guidelines, with credit, and without suggesting NASA’s endorsement. Images from NASA’s Jet Propulsion Laboratory (Jupiter, Andromeda and others) are used under the JPL Image Use Policy. The image of the black hole in M87 is from ESO under the Creative Commons Attribution 4.0 licence (CC BY 4.0) and was cropped for this app. Other images were resized. Telescope images marked as processed are built from observation data — several filters combined, colours assigned to infrared or radio light, or an image reconstructed by computation.', 'NASAの画像は米国では原則として著作権の対象外です。NASAの利用ガイドラインに従い、クレジットを付けて使用しています（NASAが本アプリを推奨しているという意味ではありません）。NASAジェット推進研究所（JPL）の画像（木星・アンドロメダ銀河など）は、JPLの画像利用ポリシーに従っています。ブラックホール（M87）の画像はESOのもので、クリエイティブ・コモンズ 表示 4.0（CC BY 4.0）のライセンスにより、このアプリ用に切り抜いています。ほかの画像も縮小しています。「観測データを処理した画像」は、複数のフィルターの画像の合成、赤外線や電波への色の割り当て、計算による画像の再構成などで作られたものです。')}</p>
     <p>${L('The mathematical and chemical figures were computed for this app: the zeta function with mpmath, the Lorenz system with a Runge–Kutta integrator, the Mandelbrot set and Buddhabrot by direct iteration, and benzene from its measured bond lengths.', '数学・化学の図はこのアプリのために計算して描きました（ゼータ関数は mpmath、ローレンツ系はルンゲ＝クッタ法、マンデルブロ集合とブッダブロは反復計算、ベンゼンは実測の結合長から）。')}</p>
@@ -1373,6 +1485,9 @@ document.addEventListener('click', (ev) => {
         toast(L('Deleted.', '削除しました。'));
       }
       return;
+    case 'cheer': return cheer(el.dataset.act);
+    case 'skip-cheer': return playing?.skip();
+    case 'close-cheer': return $('#cheer').close();
     case 'close-dialog': return $('#editor').close();
     case 'delete-record':
       if (confirm(T('Delete this record?', 'この記録を削除しますか？'))) {
@@ -1476,7 +1591,7 @@ window.addEventListener('hashchange', route);
 // Re-render only when something the screen depends on has changed (mode, date),
 // so typing in a form is never interrupted.
 setInterval(() => {
-  if (!$('#editor').open && renderKey() !== state.lastKey && !document.activeElement?.matches('input, select, textarea')) render();
+  if (!$('#editor').open && !$('#cheer').open && renderKey() !== state.lastKey && !document.activeElement?.matches('input, select, textarea')) render();
 }, 30000);
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') {
@@ -1500,6 +1615,8 @@ async function loadJson(url) {
     $('#main').innerHTML = '<p class="card">Could not load the data files. If you opened index.html directly from a folder, please serve it over http (see README).</p>';
     return;
   }
+  // Study support is an extra: without its file the rest of the app works as usual.
+  state.study = await loadJson('data/study.json').catch(() => null);
   route();
 })();
 
