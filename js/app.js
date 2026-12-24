@@ -367,22 +367,13 @@ function nightTimeForm() {
 }
 
 /* ------------------------------------------------- once, after installing */
-// Opened from the home-screen icon (Android: display-mode, iPhone: navigator.standalone). In test mode: add &welcome=1.
-const INSTALLED = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true || (TEST && params.has('welcome'));
-state.welcome = INSTALLED && !S.welcomeDone();
-
-/**
- * “It's installed!”: opens LINE with the words filled in; the person chooses who gets it and sends it. The app itself sends nothing.
- * After a tap it stays until closed or the next launch, in case LINE did not open the first time.
- */
-function welcomeCard() {
-  if (!state.welcome) return '';
-  const words = T('I’ve installed “Sleep Well, Learn Well.”!', '「よく眠り、よく学べ。」のアプリ、入れたよ！');
-  return `<section class="card welcome">
-    <p class="eyebrow">${L('Welcome', 'ようこそ')}</p>
-    <a class="btn-quiet" href="https://line.me/R/share?text=${encodeURIComponent(words)}" target="_blank" rel="noopener noreferrer" data-action="welcome-line">${L('Say “It’s installed!” on LINE', '「入れたよ！」とLINEで伝える')}</a>
-    <button class="link" data-action="close-welcome">${L('Close', '閉じる')}</button>
-  </section>`;
+// The first time the app is opened from the home-screen icon, one word (“opened”) goes to the family's own receiver,
+// which mails them. Nothing about the person, the phone or the records is in it. Empty address = switched off.
+// Offline: tried again at the next launch. Said openly in “About this app”.
+const HELLO_URL = 'https://script.google.com/macros/s/AKfycbw8D43oxAh12KAWSvCH053PXsHgSa12xJE4wg7QI8LC6EmegLtMOyCj6XlkgvVELoQU/exec';
+const INSTALLED = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+if (HELLO_URL && INSTALLED && !TEST && !S.helloDone()) {
+  fetch(HELLO_URL, { method: 'POST', mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', body: 'opened' }).then(S.finishHello).catch(() => {});
 }
 
 /* ------------------------------------------------------------ today (AM/day) */
@@ -400,7 +391,7 @@ function viewToday(mode) {
   return `${hero}<header class="page-head ${isMorning ? 'on-hero' : ''}">
       <p class="eyebrow">${isMorning ? L(d.en, d.ja) : (mode === 'day' ? L('Today', '今日') : '')}</p>
       <h1>${greet}</h1>
-    </header>${welcomeCard()}${parts.join('')}`;
+    </header>${parts.join('')}`;
 }
 
 /** The order of morning photographs: 12 days without a repeat, then round again. Earthrise (24 Dec 1968) opens on 25 December. */
@@ -1241,7 +1232,7 @@ function viewAbout() {
   </section>
   <section class="card prose">
     <h2>${L('Privacy and your records', 'プライバシーと記録の保存')}</h2>
-    <p>${L('Your sleep records, favorites and settings are stored on this device. The app has no feature that sends what you enter anywhere, and no feature for sharing it with other devices. There are no accounts, no analytics, no advertising and no tracking. The app only goes online to fetch its own files (and when you tap a link to a source, or the one-time button that opens LINE).', '睡眠記録やお気に入り、設定は、この端末内に保存されます。入力内容を外部へ送信する機能や、他の端末と共有する機能はありません。アカウント登録・アクセス解析・広告・トラッキングもありません。通信するのは、このアプリ自身のファイルを読み込むとき（と、出典のリンクや、最初に一度だけ出る「LINEで伝える」をタップしたとき）だけです。')}</p>
+    <p>${L('Your sleep records, favorites and settings are stored on this device. The app has no feature that sends what you enter anywhere, and no feature for sharing it with other devices. There are no accounts, no analytics, no advertising and no tracking. The app only goes online to fetch its own files (and when you tap a link to a source). The one exception: the first time it is opened from the home screen, it tells the family once that it was opened, and nothing else.', '睡眠記録やお気に入り、設定は、この端末内に保存されます。入力内容を外部へ送信する機能や、他の端末と共有する機能はありません。アカウント登録・アクセス解析・広告・トラッキングもありません。通信するのは、このアプリ自身のファイルを読み込むとき（と、出典のリンクをタップしたとき）だけです。ただし、ホーム画面から初めて開いたときに一度だけ、「開かれた」ことだけを家族に知らせます。')}</p>
     <p>${L('Updates to the app do not erase your records. They can be lost, though, if the device is reset, if the browser’s website data is cleared, or if the app is removed together with its data. Now and then, use Export in Settings to save a backup file; backups are made only when you choose to.', 'アプリを更新しても、記録は消えません。ただし、端末の初期化、ブラウザのWebサイトデータの削除、アプリをデータごと削除したときなどには、記録が失われることがあります。ときどき「設定」の「エクスポート」でバックアップのファイルを保存してください。書き出しは、自分で操作したときだけ行われます。')}</p>
     <p class="quiet">${L('On iPhone, the app on the Home Screen and the same page opened in Safari keep separate records. Open the app from the Home Screen icon.', 'iPhoneでは、ホーム画面に追加したアプリと、Safariで開いた同じページとで、記録の保存場所が別になります。記録はホーム画面のアイコンから開いて付けてください。')}</p>
   </section>`;
@@ -1508,11 +1499,6 @@ document.addEventListener('click', (ev) => {
       }
       return;
     case 'cheer': return cheer(el.dataset.act);
-    case 'welcome-line': return S.finishWelcome(); // the link itself opens LINE
-    case 'close-welcome':
-      S.finishWelcome();
-      state.welcome = false;
-      return render();
     case 'undo-act': {
       const ymd = C.ymdJST(now());
       const u = St.undoAct(S.loadStudy(), ymd, el.dataset.act);
