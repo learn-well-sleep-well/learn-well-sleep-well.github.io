@@ -1,4 +1,4 @@
-// よく学び、よく眠れ。(Learn Well, Sleep Well.) — pure logic (no DOM, no storage). Tested by tests/core.test.mjs.
+// よく眠り、よく学べ。(Sleep Well, Learn Well.) — pure logic (no DOM, no storage). Tested by tests/core.test.mjs.
 
 export const MIN = 60 * 1000;
 export const DAY_MS = 24 * 60 * MIN;

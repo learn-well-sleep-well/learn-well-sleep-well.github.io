@@ -1,4 +1,4 @@
-// よく学び、よく眠れ。(Learn Well, Sleep Well.) — study support for a limited time: which day shows what.
+// よく眠り、よく学べ。(Sleep Well, Learn Well.) — study support for a limited time: which day shows what.
 // Pure logic (no DOM, no storage). All dates and times are Japan time. Tested by tests/study.test.mjs.
 import { MIN, hmToMin, isYmd, minToHm, weekday, ymdJST } from './core.js';
 

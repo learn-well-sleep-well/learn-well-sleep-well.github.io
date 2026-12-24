@@ -1,8 +1,8 @@
-// よく学び、よく眠れ。(Learn Well, Sleep Well.) — everything is kept in this browser's localStorage. Nothing is sent anywhere.
+// よく眠り、よく学べ。(Sleep Well, Learn Well.) — everything is kept in this browser's localStorage. Nothing is sent anywhere.
 import { isYmd, hmToMin, validateRecord, ymdLocal } from './core.js';
 
 // Storage keys and the export id keep the app's first name (sapere), so records and backups made before the
-// rename (2026-12-23, now “よく学び、よく眠れ。”) keep working.
+// renames (2026-12-23 and 2026-12-24, now “よく眠り、よく学べ。”) keep working.
 /** Deep copy of plain JSON data (structuredClone needs iOS 15.4+). */
 const clone = (x) => JSON.parse(JSON.stringify(x));
 

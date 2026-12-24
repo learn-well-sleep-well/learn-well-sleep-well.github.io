@@ -1,4 +1,4 @@
-// よく学び、よく眠れ。(Learn Well, Sleep Well.) — the celebration: a launch, a landing, then the words of Horace.
+// よく眠り、よく学べ。(Sleep Well, Learn Well.) — the celebration: a launch, a landing, then the words of Horace.
 // Real photographs by SpaceX, released under CC0 (checked on Wikimedia Commons, 24 Dec 2026). No sound.
 
 const commons = (f) => `https://commons.wikimedia.org/wiki/File:${f}`;

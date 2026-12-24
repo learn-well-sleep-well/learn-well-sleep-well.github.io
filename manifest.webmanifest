@@ -1,7 +1,7 @@
 {
-  "name": "よく学び、よく眠れ。",
-  "short_name": "よく学び、よく眠れ。",
-  "description": "よく学び、よく眠れ。Learn Well, Sleep Well.",
+  "name": "よく眠り、よく学べ。",
+  "short_name": "よく眠り、よく学べ。",
+  "description": "よく眠り、よく学べ。Sleep Well, Learn Well.",
   "id": "./",
   "start_url": "./#today",
   "scope": "./",

@@ -1,4 +1,4 @@
-/* よく学び、よく眠れ。(Learn Well, Sleep Well.) — a quiet, magazine-like dark theme. No animation beyond gentle fades. */
+/* よく眠り、よく学べ。(Sleep Well, Learn Well.) — a quiet, magazine-like dark theme. No animation beyond gentle fades. */
 :root {
   --bg: #0b1220;
   --bg-2: #101a2b;
@@ -462,7 +462,7 @@ body.lang-ja .quote .gloss { line-break: strict; word-break: auto-phrase; }
 .quote blockquote.summary::before, .quote blockquote.summary::after { content: none; }
 .last-day-note { font-size: 12.5px; color: var(--ink-3); margin: 14px 0 0; }
 
-/* App name in the header (2026-12-23: “よく学び、よく眠れ。” / “Learn Well, Sleep Well.”) */
+/* App name in the header (2026-12-24: “よく眠り、よく学べ。” / “Sleep Well, Learn Well.”) */
 .brand #brand-name { letter-spacing: 0.16em; }
 .brand #brand-name:lang(ja) { font: 400 13px/1 "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", serif; letter-spacing: 0.24em; color: var(--ink-2); }
 .loading:lang(ja) { font-family: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", serif; letter-spacing: 0.2em; }

@@ -1,4 +1,4 @@
-// よく学び、よく眠れ。(Learn Well, Sleep Well.) — small static SVG charts. Colors come from CSS classes in style.css.
+// よく眠り、よく学べ。(Sleep Well, Learn Well.) — small static SVG charts. Colors come from CSS classes in style.css.
 import { addDays, clockMin, hmToMin, sleepSummary, dayNumber } from './core.js';
 
 const W = 340;

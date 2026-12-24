@@ -1,4 +1,4 @@
-// よく学び、よく眠れ。(Learn Well, Sleep Well.) — user interface.
+// よく眠り、よく学べ。(Sleep Well, Learn Well.) — user interface.
 import * as C from './core.js';
 import * as S from './store.js';
 import * as St from './study.js';
@@ -158,7 +158,7 @@ const PLATES = {
 };
 
 /** The app’s name (2026-12-23; formerly SAPERE AUDE). */
-const APP_NAME = { ja: 'よく学び、よく眠れ。', en: 'Learn Well, Sleep Well.' };
+const APP_NAME = { ja: 'よく眠り、よく学べ。', en: 'Sleep Well, Learn Well.' };
 
 /* ---------------------------------------------------------------- helpers */
 /** Deep copy of plain settings data (structuredClone needs iOS 15.4+). */
@@ -377,7 +377,7 @@ function viewToday(mode) {
   const greet = isMorning ? L('Good morning', 'おはようございます') : L(d.en, d.ja);
   const parts = isMorning
     ? [sleepCard('morning'), studyCard(), quoteCard(t), countdownCard(), pictureCard(t, photo)]
-    : [studyCard(), quoteCard(t), countdownCard(), sleepCard('day'), favoritesPreview(), pictureCard(t)];
+    : [sleepCard('day'), studyCard(), quoteCard(t), countdownCard(), favoritesPreview(), pictureCard(t)];
   return `${hero}<header class="page-head ${isMorning ? 'on-hero' : ''}">
       <p class="eyebrow">${isMorning ? L(d.en, d.ja) : (mode === 'day' ? L('Today', '今日') : '')}</p>
       <h1>${greet}</h1>
@@ -1203,7 +1203,7 @@ function viewAbout() {
   const credits = Object.values(PLATES).filter((p) => p.photo);
   return `<header class="page-head"><p class="eyebrow">${L('About', 'このアプリについて')}</p><h1>${isJa() ? APP_NAME.ja : APP_NAME.en}</h1></header>
   <section class="card prose">
-    ${isJa() ? '<p class="lead" lang="ja">よく学び、<br>よく眠れ。</p><p class="quote-en" lang="en">Learn well, sleep well.</p>' : '<p class="lead">Learn well,<br>sleep well.</p>'}
+    ${isJa() ? '<p class="lead" lang="ja">よく眠り、<br>よく学べ。</p><p class="quote-en" lang="en">Sleep well, learn well.</p>' : '<p class="lead">Sleep well,<br>learn well.</p>'}
     <p>${L('Sleep is part of learning. What you learn during the day is sorted and strengthened while you sleep, and a rested mind thinks more clearly the next morning. This app puts the two side by side: a page of words from scientists, mathematicians and thinkers each day, with a picture from space or from mathematics, and a simple record of your sleep.', '眠ることも、学ぶことの一部です。昼に学んだことは眠っている間に整理され、休んだ頭は翌朝よく働きます。このアプリでは、科学者・数学者・思想家の言葉と、宇宙や数学の図版を毎日1ページずつ、そして睡眠の記録を、同じ場所に置いています。')}</p>
   </section>
   <section class="card prose">
@@ -1396,7 +1396,7 @@ function exportData() {
   const blob = new Blob([JSON.stringify(S.exportAll(), null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `learn-well-sleep-well-${TEST ? 'TEST-' : ''}backup-${today()}.json`;
+  a.download = `sleep-well-learn-well-${TEST ? 'TEST-' : ''}backup-${today()}.json`;
   document.body.append(a);
   a.click();
   setTimeout(() => {
