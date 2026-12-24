@@ -452,11 +452,11 @@ function aboutName(e) {
 /** First line of a quote for lists: the main text in the current language. */
 const listText = (e) => (isJa() ? e.ja : e.text);
 
-function renderQuote(e, { withPlate, label: numLabel, after = '' }) {
+function renderQuote(e, { withPlate, label: numLabel, after = '', plateLabel = L('Picture of the day', '今日の一枚') }) {
   const label = e.type === 'original'
     ? L('A note from this app', 'このアプリからのひとこと')
     : `<span class="field">${esc(fieldName(e.field || ''))}</span>`;
-  const plate = withPlate && e.plate && PLATES[e.plate] ? plateFigure(e.plate) : '';
+  const plate = withPlate && e.plate && PLATES[e.plate] ? plateCard(e.plate, plateLabel) : '';
   const note = isJa() && e.noteJa ? e.noteJa : e.note;
   const about = e.type === 'quote' ? `<details class="about-quote">
       <summary>${L('About & source', '人物と出典')}</summary>
@@ -475,20 +475,23 @@ function renderQuote(e, { withPlate, label: numLabel, after = '' }) {
     ${quoteWords(e, byline)}
     ${after}
     ${about}
-    ${plate}
-  </article>`;
+  </article>${plate}`;
 }
 
 function bookmarkIcon(filled) {
   return `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
 }
 
-function plateFigure(key) {
+/** The picture changes daily but is not about the quote, so it has a card of its own. */
+function plateCard(key, label) {
   const p = PLATES[key];
-  return `<figure class="plate">
+  return `<section class="card plate-card">
+  <p class="eyebrow">${label}</p>
+  <figure class="plate">
     <img src="${p.src}" alt="${esc(isJa() ? p.titleJa || p.title : p.title)}" loading="lazy"${p.photo ? ` class="photo" data-photo="${key}"` : ''}>
     <figcaption><strong>${esc(isJa() ? p.titleJa || p.title : p.title)}</strong>${isJa() ? `${esc(p.ja)}<span class="cap-en" lang="en">${esc(p.cap)}</span>` : esc(p.cap)}</figcaption>
-  </figure>`;
+  </figure>
+  </section>`;
 }
 
 /* ---- study support, 24 Dec 2026 – 24 Feb 2027 (data/study.json) */
@@ -1262,7 +1265,7 @@ function openQuote(id, date) {
   const e = findEntry(id);
   if (!e) return;
   const dlg = $('#editor');
-  dlg.innerHTML = `<div class="editor">${renderQuote(e, { withPlate: true, label: date ? shortDate(date) : '' })}
+  dlg.innerHTML = `<div class="editor">${renderQuote(e, { withPlate: true, label: date ? shortDate(date) : '', plateLabel: L('Daily picture', '日替わりの一枚') })}
     <div class="dlg-actions"><span class="gap"></span><button class="btn-quiet" data-action="close-dialog">${L('Close', '閉じる')}</button></div></div>`;
   dlg.showModal();
 }

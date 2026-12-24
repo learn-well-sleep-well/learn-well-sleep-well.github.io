@@ -132,7 +132,7 @@ body.lang-en details summary .ja { display: none; }
 .about-quote dt { color: var(--ink-3); text-transform: uppercase; font-size: 10.5px; letter-spacing: 0.12em; padding-top: 2px; }
 .about-quote dd { margin: 0; color: var(--ink-2); }
 
-.plate { margin: 20px -20px -22px; border-top: 1px solid var(--line); }
+.plate { margin: 14px -20px -22px; border-top: 1px solid var(--line); }
 .plate img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--bg); }
 .plate figcaption { padding: 14px 20px 20px; font-size: 12.5px; line-height: 1.55; color: var(--ink-3); }
 .plate figcaption strong { color: var(--ink-2); font-weight: 600; display: block; font-family: var(--serif); font-size: 15px; margin-bottom: 2px; }
@@ -285,7 +285,8 @@ dialog {
 dialog::backdrop { background: rgba(3, 6, 12, 0.7); }
 .editor { padding: 22px 20px calc(18px + env(safe-area-inset-bottom)); }
 .editor .card { border: 0; padding: 0; background: none; }
-.editor .plate { margin: 20px -20px 0; }
+.editor .plate { margin: 10px -20px 0; }
+.editor .plate-card { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); border-radius: 0; }
 .editor h2 .ja { display: inline; margin-left: 8px; }
 .lat { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
 .lat legend { width: 100%; font-size: 15px; margin-bottom: 6px; }
